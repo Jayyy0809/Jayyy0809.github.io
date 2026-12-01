@@ -8,7 +8,7 @@
 index.html                  언어 선택 진입점
 ko/index.html               한국어 화면·정적 카드 기본 마크업
 en/index.html               영어 화면·정적 카드 기본 마크업
-site-config.js              기본 언어 설정
+site-config.js              기본 언어·상단 탭·배경 도트 설정
 theme.css                   강조색·아웃라인·도트 색상
 style.css                   레이아웃·기본 스타일
 projects.js                 프로젝트 목록 초기화

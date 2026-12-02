@@ -47,11 +47,9 @@ a:focus-visible,button:focus-visible { outline-color: var(--focus-color); }
 #project-category, #project-subtitle, #project-about, #project-description, .placeholder-note, .project-link { display:none!important; }
 #project-title { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0; }
 /* 닫기 버튼: 팝업 바깥 화면 우상단 (Behance와 동일) */
-.modal .close { position:fixed;top:14px;right:20px;z-index:5;font-size:26px;line-height:1;padding:6px;color:#fff;background:none;border:0; }
-/* 팝업 스크롤바: 배경·화살표 없이 얇게 (기본 폭의 절반) */
-/* Firefox 전용 (Chrome은 이 속성이 있으면 아래 세부 설정을 무시하므로 분리) */
-@supports not selector(::-webkit-scrollbar) { .modal { scrollbar-width:thin; scrollbar-color:#ffffff55 transparent; } }
-.modal::-webkit-scrollbar { width:6px; }
-.modal::-webkit-scrollbar-track { background:transparent; }
-.modal::-webkit-scrollbar-button { display:none; }
-.modal::-webkit-scrollbar-thumb { background:#ffffff55;border-radius:3px; }
+.modal .close { position:fixed;top:14px;right:20px;z-index:5;font-size:13px;line-height:1;padding:6px;color:#fff;background:none;border:0; }
+/* 팝업 스크롤바: 기본 스크롤바는 숨기고 script.js가 그리는 포인터(.modal-thumb)만 표시 */
+.modal { scrollbar-width:none; }
+.modal::-webkit-scrollbar { display:none; }
+.modal-thumb { position:fixed;width:var(--thumb-width,10px);border-radius:999px;background:#ffffff66;z-index:5;cursor:grab;touch-action:none; }
+.modal-thumb:hover, .modal-thumb.dragging { background:#ffffffaa; }

@@ -127,9 +127,48 @@ document.querySelectorAll('.project[data-project]').forEach(card => {
     dialog.dataset.project = project.id;
     renderGallery(project);
     dialog.showModal();
+    dialog.scrollTop = 0; requestAnimationFrame(window.updateModalThumb);
     document.body.style.overflow = 'hidden';
   });
 });
+// 팝업 스크롤 포인터: 세로 길이를 기본의 scrollThumbScale배로 (site-config.js modal)
+{
+  const modal = window.siteConfig?.modal || {};
+  const scale = modal.scrollThumbScale ?? 0.5;
+  if (modal.scrollThumbWidth) document.documentElement.style.setProperty('--thumb-width', `${modal.scrollThumbWidth}px`);
+  const thumb = document.createElement('div');
+  thumb.className = 'modal-thumb';
+  dialog.append(thumb);
+  const update = () => {
+    const rect = dialog.getBoundingClientRect();
+    const max = dialog.scrollHeight - dialog.clientHeight;
+    thumb.hidden = max <= 0;
+    if (max <= 0) return;
+    const length = Math.max(24, rect.height * (dialog.clientHeight / dialog.scrollHeight) * scale);
+    thumb.style.height = `${length}px`;
+    thumb.style.top = `${rect.top + (rect.height - length) * (dialog.scrollTop / max)}px`;
+    thumb.style.left = `${rect.right + 6}px`;
+  };
+  dialog.addEventListener('scroll', update, {passive: true});
+  addEventListener('resize', update);
+  new ResizeObserver(update).observe(dialog);
+  dialog.addEventListener('load', update, true);
+  let start = null;
+  thumb.addEventListener('pointerdown', event => {
+    start = {y: event.clientY, scroll: dialog.scrollTop};
+    thumb.setPointerCapture(event.pointerId); thumb.classList.add('dragging');
+  });
+  thumb.addEventListener('pointermove', event => {
+    if (!start) return;
+    const rect = dialog.getBoundingClientRect();
+    const max = dialog.scrollHeight - dialog.clientHeight;
+    dialog.scrollTop = start.scroll + (event.clientY - start.y) * max / (rect.height - thumb.offsetHeight);
+  });
+  const stop = () => { start = null; thumb.classList.remove('dragging'); };
+  thumb.addEventListener('pointerup', stop);
+  thumb.addEventListener('pointercancel', stop);
+  window.updateModalThumb = update;
+}
 document.querySelector('#close-dialog').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {
   const rect = dialog.getBoundingClientRect();

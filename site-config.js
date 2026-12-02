@@ -23,7 +23,7 @@ window.siteConfig = {
     background: 'transparent', // 팝업 배경색. 'transparent'=배경 없음, 예전 초록 배경은 '#19221c'
     imageGap: 0,               // 팝업 이미지 사이 간격(px). 0이면 Behance처럼 이어 붙음
     scrollThumbScale: 0.5,     // 스크롤 포인터 세로 길이 배율. 1=기본 길이, 0.5=절반
-    scrollThumbWidth: 10       // 스크롤 포인터 좌우 폭(px)
+    scrollThumbWidth: 5        // 스크롤 포인터 좌우 폭(px)
   },
 
   // 배경 도트 (dots.js에서 사용)

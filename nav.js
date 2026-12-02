@@ -7,7 +7,7 @@
   const projectCount = String(document.querySelectorAll('.project[data-project]').length).padStart(2, '0');
   const links = items.map(item => {
     const link = document.createElement('a');
-    link.href = item.href;
+    link.href = typeof item.href === 'string' ? item.href : (item.href?.[lang] ?? item.href?.en ?? '#');
     const label = typeof item.label === 'string' ? item.label : item.label?.[lang] ?? item.label?.en ?? '';
     link.textContent = label + (item.arrow ? ' ↗' : '');
     if (item.count) {

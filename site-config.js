@@ -13,7 +13,7 @@ window.siteConfig = {
   // newTab: true면 새 탭에서 열기
   nav: [
     { label: { ko: '작업', en: 'Work' }, href: '#work', count: true },
-    { label: { ko: '소개', en: 'About' }, href: '#about', arrow: true },
+    { label: { ko: '소개', en: 'About' }, href: { ko: 'about.html', en: 'about.html' }, arrow: true },
     { label: { ko: 'GitHub', en: 'GitHub' }, href: 'https://github.com/Jayyy0809', arrow: true }
   ],
 

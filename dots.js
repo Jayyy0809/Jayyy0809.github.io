@@ -8,7 +8,7 @@
   const pointer = {x: -1000, y: -1000};
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
   let points = [], waves = [], width = 0, height = 0, frame = 0;
-  const active = () => document.documentElement.dataset.motion === 'true' && !document.hidden;
+  const active = () => document.documentElement.dataset.motion !== 'false' && !document.hidden;
   function draw() {
     const now = performance.now();
     waves = waves.filter(wave => now - wave.start < cfg.waveDuration);

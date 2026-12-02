@@ -88,19 +88,6 @@ function renderMedia(project, media) {
   }
   return figure;
 }
-document.querySelectorAll('.filters button').forEach(button => {
-  button.addEventListener('click', () => {
-    const category = button.dataset.category;
-    document.querySelectorAll('.filters button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    let count = 0;
-    document.querySelectorAll('.project[data-project]').forEach(card => {
-      const project = projects.find(item => item.id === card.dataset.project);
-      card.hidden = category !== 'All' && project.category !== category;
-      if (!card.hidden) count++;
-    });
-    document.querySelector('.count').textContent = korean ? `프로젝트 ${count}개` : `${count} projects`;
-  });
-});
 document.querySelectorAll('.project[data-project]').forEach(card => {
   card.addEventListener('click', () => {
     const project = projects.find(item => item.id === card.dataset.project);

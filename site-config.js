@@ -12,10 +12,11 @@ window.siteConfig = {
   // arrow:  true면 뒤에 ' ↗' 표시
   // newTab: true면 새 탭에서 열기
   // current: true면 홈페이지에서 현재 메뉴로 표시 (밑줄)
+  // button: true면 테두리 버튼으로 표시 (hover 시 글로우)
   nav: [
-    { label: { ko: '작업', en: 'Work' }, href: '#work', current: true },
-    { label: { ko: '소개', en: 'About' }, href: { ko: 'about.html', en: 'about.html' } },
-    { label: { ko: 'GitHub', en: 'GitHub' }, href: 'https://github.com/Jayyy0809', arrow: true }
+    { label: { ko: 'Work', en: 'Work' }, href: '#work', current: true },
+    { label: { ko: 'About', en: 'About' }, href: { ko: 'about.html', en: 'about.html' } },
+    { label: { ko: 'Contact', en: 'Contact' }, href: { ko: 'about.html#contact', en: 'about.html#contact' }, button: true }
   ],
 
   // 프로젝트 카드 클릭 시 뜨는 팝업

@@ -15,6 +15,7 @@
       badge.textContent = projectCount;
       link.append(' ', badge);
     }
+    if (item.button) link.className = 'nav-contact';
     if (item.current) link.setAttribute('aria-current', 'page');
     if (item.newTab) { link.target = '_blank'; link.rel = 'noopener'; }
     return link;

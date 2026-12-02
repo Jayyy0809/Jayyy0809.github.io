@@ -53,3 +53,5 @@ a:focus-visible,button:focus-visible { outline-color: var(--focus-color); }
 .modal::-webkit-scrollbar { display:none; }
 .modal-thumb { position:fixed;width:var(--thumb-width,10px);border-radius:999px;background:#ffffff66;z-index:5;cursor:grab;touch-action:none; }
 .modal-thumb:hover, .modal-thumb.dragging { background:#ffffffaa; }
+/* 팝업은 항상 현재 화면 기준으로 고정 (style.css의 position:relative 때문에 스크롤한 만큼 밀려 잘리던 문제) */
+dialog.modal { position:fixed; inset:0; margin:auto; }

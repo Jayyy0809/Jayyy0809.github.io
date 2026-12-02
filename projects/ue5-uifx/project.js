@@ -3,6 +3,7 @@ window.portfolioProjects.push({
   "id": "ue5-uifx",
   "title": "UE5 UIFX",
   "category": "Personal",
+  "role": "UI Designer",
   "year": "2026",
   "subtitle": "UI effects built in Unreal Engine 5.",
   "description": "UI effect (UIFX) studies built in Unreal Engine 5.",
@@ -12,6 +13,7 @@ window.portfolioProjects.push({
   "ko": {
     "title": "UE5 UIFX",
     "category": "개인 작업",
+    "role": "UI 디자이너",
     "subtitle": "언리얼 엔진 5로 만든 UI 이펙트.",
     "description": "언리얼 엔진 5로 제작한 UI 이펙트(UIFX) 작업입니다."
   },

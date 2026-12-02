@@ -26,7 +26,9 @@ document.querySelectorAll('.project[data-project]').forEach(card => {
   const content = korean ? project.ko : project;
   card.querySelector('h3').textContent = content.title || project.title;
   card.querySelector('.project-info p').textContent = content.subtitle;
-  card.querySelector('.project-info > span').firstChild.textContent = `${content.category} `;
+  card.querySelector('.meta-cat').textContent = content.category;
+  if (content.role || project.role) card.querySelector('.meta-role').textContent = content.role || project.role;
+  if (project.year) card.querySelector('.meta-year').textContent = project.year;
   card.setAttribute('aria-label', korean ? `${content.title || project.title} 살펴보기` : `Explore ${project.title}`);
   if (project.cover) {
     const image = projectImage(project, project.cover, 'project-cover');

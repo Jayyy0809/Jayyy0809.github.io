@@ -6,11 +6,12 @@
   --focus-color: var(--accent);
   --dot-rgb: 151, 169, 188;
 }
-.project { border-radius: 3px; outline: 2px solid transparent; outline-offset: 8px; transition: outline-color .2s, box-shadow .2s; }
+.project .art { border-radius: 3px; outline: 2px solid transparent; outline-offset: 8px; transition: outline-color .2s, box-shadow .2s; }
 @media (hover: hover) {
-  .project:hover { outline-color: var(--card-outline); box-shadow: 0 0 28px var(--card-glow); }
+  .project:hover .art { outline-color: var(--card-outline); box-shadow: 0 0 28px var(--card-glow); }
 }
-.project:focus-visible,.project:active { outline: 2px solid var(--card-outline); box-shadow: 0 0 28px var(--card-glow); }
+.project:focus-visible { outline: none; }
+.project:focus-visible .art,.project:active .art { outline: 2px solid var(--card-outline); box-shadow: 0 0 28px var(--card-glow); }
 a:focus-visible,button:focus-visible { outline-color: var(--focus-color); }
 .filters button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); }
 .hero-star { color: var(--accent); }.dot { background: var(--accent); }
@@ -170,3 +171,9 @@ header nav > a.nav-contact:hover, header nav > a.nav-contact:focus-visible { bor
 .about-page .about-intro { padding:0; }
 /* 헤더·푸터 좌우 여백도 본문과 같은 기준(최대폭 1480px의 6%) → 넓은 화면에서 JAY·하단 문구가 카드 시작선과 일치 */
 header, footer { padding-left:calc(min(100%, 1480px) * .06); padding-right:calc(min(100%, 1480px) * .06); }
+
+/* 카드 메타 줄: 역할 · 연도 · 카테고리 (좌측 정렬, 참고: francisleo.com) */
+.project-info > div { flex: 1; min-width: 0; }
+.project-info .meta { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:12px; margin-bottom:8px; }
+.project-info .meta span { color:#8c92a6; }
+.project-info .meta .meta-role { color:inherit; font-weight:500; }

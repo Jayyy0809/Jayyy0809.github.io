@@ -55,3 +55,9 @@ a:focus-visible,button:focus-visible { outline-color: var(--focus-color); }
 .modal-thumb:hover, .modal-thumb.dragging { background:#ffffffaa; }
 /* 팝업은 항상 현재 화면 기준으로 고정 (style.css의 position:relative 때문에 스크롤한 만큼 밀려 잘리던 문제) */
 dialog.modal { position:fixed; inset:0; margin:auto; }
+/* 홈 상단 헤더: 소개 페이지(about.html)와 동일한 스타일 */
+header .wordmark span { display:none; }
+header nav { font-size:18.2px; font-weight:700; }
+header nav > a[aria-current="page"] { color:#a9bacb; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:7px; }
+header .language-switch, header .language-switch > span { font-size:13px; }
+header .language-switch a[aria-current] { color:#8fa1b3; text-decoration:none; }

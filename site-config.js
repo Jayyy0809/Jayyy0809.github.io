@@ -11,9 +11,10 @@ window.siteConfig = {
   // count:  true면 프로젝트 카드 개수를 작은 숫자로 표시 (예: 04)
   // arrow:  true면 뒤에 ' ↗' 표시
   // newTab: true면 새 탭에서 열기
+  // current: true면 홈페이지에서 현재 메뉴로 표시 (밑줄)
   nav: [
-    { label: { ko: '작업', en: 'Work' }, href: '#work', count: true },
-    { label: { ko: '소개', en: 'About' }, href: { ko: 'about.html', en: 'about.html' }, arrow: true },
+    { label: { ko: '작업', en: 'Work' }, href: '#work', current: true },
+    { label: { ko: '소개', en: 'About' }, href: { ko: 'about.html', en: 'about.html' } },
     { label: { ko: 'GitHub', en: 'GitHub' }, href: 'https://github.com/Jayyy0809', arrow: true }
   ],
 

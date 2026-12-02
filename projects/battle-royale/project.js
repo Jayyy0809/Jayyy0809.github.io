@@ -27,13 +27,11 @@ window.portfolioProjects.push({
     {
       "vimeo": "1206643177",
       "ratio": "1400 / 800",
-      "alt": { "ko": "타이틀 글리치 효과 영상", "en": "Title glitch effect video" },
-      "caption": { "ko": "UE5 머티리얼 시스템으로 만든 타이틀 글리치 효과", "en": "Title glitch effect built with the UE5 material system" }
+      "alt": { "ko": "타이틀 글리치 효과 영상", "en": "Title glitch effect video" }
     },
     {
       "src": "images/detail-02.webp",
-      "alt": { "ko": "로비, 배틀패스, 모드 선택, 인게임, 결과 화면 UI", "en": "Lobby, battle pass, mode select, in-game and result screen UI" },
-      "caption": { "ko": "로비 · 배틀패스 · 모드 선택 · 인게임 · 결과", "en": "Lobby · Battle pass · Mode select · In-game · Result" }
+      "alt": { "ko": "로비, 배틀패스, 모드 선택, 인게임, 결과 화면 UI", "en": "Lobby, battle pass, mode select, in-game and result screen UI" }
     },
     {
       "vimeo": "1206639539",

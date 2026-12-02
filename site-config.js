@@ -19,7 +19,9 @@ window.siteConfig = {
 
   // 프로젝트 카드 클릭 시 뜨는 팝업
   modal: {
-    width: 1600          // 팝업 최대 좌우 폭(px). 화면이 더 좁으면 화면 폭에 맞춤. 이전 값 800
+    width: 1200,               // 팝업 최대 좌우 폭(px). 화면이 더 좁으면 화면 폭에 맞춤. 이전 값 800
+    background: 'transparent', // 팝업 배경색. 'transparent'=배경 없음, 예전 초록 배경은 '#19221c'
+    imageGap: 0                // 팝업 이미지 사이 간격(px). 0이면 Behance처럼 이어 붙음
   },
 
   // 배경 도트 (dots.js에서 사용)

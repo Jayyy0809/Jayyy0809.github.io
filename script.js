@@ -13,7 +13,12 @@ function projectImage(project, media, className) {
   return image;
 }
 // 팝업 좌우 폭: site-config.js의 modal.width 값을 CSS 변수로 전달
-if (window.siteConfig?.modal?.width) document.documentElement.style.setProperty('--modal-width', `${window.siteConfig.modal.width}px`);
+{
+  const modal = window.siteConfig?.modal || {}, root = document.documentElement.style;
+  if (modal.width) root.setProperty('--modal-width', `${modal.width}px`);
+  if (modal.background) root.setProperty('--modal-bg', modal.background);
+  if (modal.imageGap !== undefined) root.setProperty('--modal-gap', `${modal.imageGap}px`);
+}
 // One project file supplies both the static card's updated copy and its dialog.
 document.querySelectorAll('.project[data-project]').forEach(card => {
   const project = projects.find(item => item.id === card.dataset.project);

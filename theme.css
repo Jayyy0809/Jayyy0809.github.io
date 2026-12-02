@@ -37,3 +37,8 @@ a:focus-visible,button:focus-visible { outline-color: var(--focus-color); }
 .media-row figure { margin:0;flex:0 1 auto;min-width:0; }
 @media (max-width:760px) { .media-row { flex-direction:column;align-items:center; } }
 .media-row img { width:100%; }
+/* 팝업 배경·이미지 간격. 값은 site-config.js의 modal에서 수정 */
+:root { --modal-bg: transparent; --modal-gap: 0px; }
+.modal { background: var(--modal-bg); box-shadow: none; }
+.project-gallery { gap: var(--modal-gap); }
+.project-gallery figure, .project-gallery img, .project-video { display:block; }

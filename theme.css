@@ -111,7 +111,7 @@ html[lang=en] .about-page h1 { font-size:clamp(58px,8vw,112px); letter-spacing:-
 }
 /* 소개 페이지 JAY 자간: 오른쪽 LEAD UX/UI DESIGNER(40px에 4px = 0.1em)와 같은 비율 */
 html[lang] .about-page h1 { letter-spacing:0.1em; }
-html[lang] .about-page h1 .serif { letter-spacing:4px; }
+html[lang] .about-page h1 .serif { letter-spacing:2px; }
 /* 소개 페이지 JAY 볼드 (오른쪽 LEAD UX/UI DESIGNER는 기존 굵기 유지) */
 html[lang] .about-page h1 { font-weight:700; }
 html[lang] .about-page h1 .serif { font-weight:500; }
@@ -181,3 +181,5 @@ header, footer { padding-left:calc(min(100%, 1480px) * .06); padding-right:calc(
 .work { padding-top:19px; }
 .about-page main::before { content:""; display:block; border-top:1px solid #303d4a; margin:19px 6% 0; }
 .about-page .about-copy { padding-bottom:81px; }
+html[lang] .about-page .about-hero h1 { font-family:Pretendard,sans-serif; font-weight:900; letter-spacing:0; color:transparent; -webkit-text-stroke:1.5px #e1e6ec; }
+.about-page .about-hero h1 .serif { color:#e1e6ec; -webkit-text-stroke:0; margin-left:-2px; }

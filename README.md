@@ -15,7 +15,7 @@ index.html을 더블클릭해 브라우저에서 엽니다. 기본 언어 페이
 - site-config.js: 기본 언어, 우측 상단 탭, 프로젝트 팝업 폭, 배경 도트 수치 (아래 참고)
 - nav.js: site-config.js의 탭 설정으로 상단 메뉴를 그림 (수정 불필요)
 
-프로젝트별 파일을 수정하면 카드와 상세 창에 함께 반영됩니다. 현재 프로젝트는 Behance(https://www.behance.net/kimmmjay0809)에서 가져온 `unreal-hud`, `battle-royale` 2개입니다. **폴더 구조·이미지 네이밍·교체·추가·삭제 방법은 [콘텐츠 관리 기준](docs/CONTENT_GUIDE.md)을 참고하세요.**
+프로젝트별 파일을 수정하면 카드와 상세 창에 함께 반영됩니다. 현재 프로젝트 11개는 모두 Behance(https://www.behance.net/kimmmjay0809)에서 옮긴 작업이며 카드 순서도 Behance와 같습니다. 개인 작업 8개, 실무(데스티니 차일드) 3개로 필터가 나뉩니다. 이미지는 Behance 원본과 같은 해상도로 화질 손실 없이(무손실 WebP, 애니메이션은 GIF 그대로) 저장했습니다. **폴더 구조·이미지 네이밍·교체·추가·삭제 방법은 [콘텐츠 관리 기준](docs/CONTENT_GUIDE.md)을 참고하세요.**
 
 ## 언어 설정
 site-config.js의 defaultLanguage를 'ko' 또는 'en'으로 지정합니다. 루트 방문 시 저장된 사용자 선택 → 기본 언어 순서로 이동합니다. detectBrowserLanguage를 true로 변경하면 저장된 선택 → 브라우저 언어 → 기본 언어 순서입니다. 브라우저 언어가 한국어가 아니면 영어를 선택합니다.

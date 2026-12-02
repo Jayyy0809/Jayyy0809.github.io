@@ -20,11 +20,12 @@ projects/
       detail-01.webp        팝업 이미지 1 (소개)
       detail-02.webp        팝업 이미지 2
       detail-03.webp        팝업 이미지 3
-  unreal-hud/               같은 구조
+  unreal-hud/ mmorpg/ ue5-uifx/ icon-set/ console-venom/ mobile-fps/ casual-rpg/
+  destiny-child-ingame/ destiny-child-uxui/ destiny-child-shop/   같은 구조
 docs/CONTENT_GUIDE.md        이 문서
 ```
 
-현재 프로젝트는 Behance(https://www.behance.net/kimmmjay0809)에서 가져온 2개입니다. `cover`가 없거나 이미지 로딩 전에는 `theme` 배경색과 카드에 적힌 글자가 표시됩니다. 아래 예시 파일명만 입력하면 이미지가 자동 생성되는 것은 아닙니다.
+현재 프로젝트 11개는 Behance(https://www.behance.net/kimmmjay0809)에서 옮긴 작업입니다. `cover`가 없거나 이미지 로딩 전에는 `theme` 배경색과 카드에 적힌 글자가 표시됩니다. 아래 예시 파일명만 입력하면 이미지가 자동 생성되는 것은 아닙니다.
 
 ## 이름·이미지 규칙
 
@@ -73,11 +74,26 @@ docs/CONTENT_GUIDE.md        이 문서
 }
 ```
 
+Vimeo가 아닌 영상(Behance 자체 영상 등)은 `"embed": "영상 주소"`로 넣습니다. `"maxWidth": 1024`를 주면 그 폭 이상 커지지 않습니다.
+
+여러 이미지를 Behance 그리드처럼 가로로 나란히 놓으려면 `row`로 묶습니다. 높이가 자동으로 맞춰지고, 모바일에서는 세로로 쌓입니다.
+
+```js
+{ "row": [
+  { "src": "images/detail-02.webp", "alt": { "ko": "...", "en": "..." } },
+  { "src": "images/detail-03.gif",  "alt": { "ko": "...", "en": "..." } }
+] }
+```
+
+팝업의 이미지는 원본 크기보다 확대하지 않습니다.
+
 | 항목 | 설명 |
 | --- | --- |
 | `"link"` | 상세 창 하단에 'Behance에서 보기 ↗' 링크 표시. 원본 게시물 URL |
 | `"demo": true` | 선택. 예시용 가짜 프로젝트일 때만 사용. 상세 창에 '예시 콘셉트' 표시와 안내 문구가 붙음 |
 | `"year"` | 연도(예: `"2026"`). 상세 창 카테고리 옆에 표시 |
+| `"category"` | 필터 분류. 현재 `Personal`(개인 작업) / `Professional`(실무). 새 값을 쓰면 HTML 필터 버튼도 추가 |
+| `"mark"` | 표지 이미지 로딩 전 카드에 보이는 짧은 글자 |
 | `"theme": "game"` | 어두운 표지용 카드 테마. 이미지 로딩 전 배경과 라벨 색 |
 
 카드와 상세 창 모두 이 파일의 문구로 갱신됩니다. JS가 꺼진 상태에서도 최신 문구를 보여주려면 `ko/index.html`과 `en/index.html`의 카드 문구도 함께 맞춥니다. 없는 이미지 경로를 입력하면 대표 이미지는 CSS 아트워크를 유지하고, 상세 이미지는 표시하지 않습니다. 잘못된 경로가 없는지 반드시 확인합니다.

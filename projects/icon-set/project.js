@@ -1,0 +1,34 @@
+// 이 프로젝트의 정보. 이미지 경로는 이 폴더 기준.
+window.portfolioProjects.push({
+  "id": "icon-set",
+  "title": "Icon Set",
+  "category": "Personal",
+  "year": "2026",
+  "subtitle": "A set of fantasy game skill and status icons.",
+  "description": "A set of game icons for skills, buffs and status effects, drawn in a consistent fantasy style.",
+  "theme": "game",
+  "mark": "ICON",
+  "link": "https://www.behance.net/gallery/249619933/Personal-Icon-Set",
+  "ko": {
+    "title": "아이콘 세트",
+    "category": "개인 작업",
+    "subtitle": "판타지 게임 스킬·상태 아이콘 세트.",
+    "description": "스킬, 버프, 상태 효과에 쓰는 게임 아이콘을 일관된 판타지 스타일로 그린 세트입니다."
+  },
+  "cover": {
+    "src": "images/cover.webp",
+    "alt": {
+      "ko": "아이콘 세트 표지",
+      "en": "Icon Set cover"
+    }
+  },
+  "gallery": [
+    {
+      "src": "images/detail-01.webp",
+      "alt": {
+        "ko": "판타지 게임 아이콘 63종",
+        "en": "63 fantasy game icons"
+      }
+    }
+  ]
+});

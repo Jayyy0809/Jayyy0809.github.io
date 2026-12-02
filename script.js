@@ -170,10 +170,7 @@ document.querySelectorAll('.project[data-project]').forEach(card => {
   window.updateModalThumb = update;
 }
 document.querySelector('#close-dialog').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', event => {
-  const rect = dialog.getBoundingClientRect();
-  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-});
+// 바깥 영역 클릭으로는 닫지 않음. 닫기(✕) 버튼과 Esc 키로만 닫힘
 dialog.addEventListener('close', () => {
   document.body.style.overflow = '';
   dialog.querySelector('.project-gallery')?.replaceChildren(); // 창을 닫으면 재생 중인 영상도 정지

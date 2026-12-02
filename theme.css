@@ -69,9 +69,9 @@ header .language-switch a[aria-current] { color:#8fa1b3; text-decoration:none; }
 html[lang=en] .about-page h1 { font-size:clamp(58px,8vw,112px); letter-spacing:-4px; }
 @media(max-width:760px){ html[lang=en] .about-page h1 { font-size:clamp(50px,10vw,78px); } }
 /* 소개 페이지 커리어 카드 (francisleo.com Career 카드의 모양·호버 연출 참고, 이력서 내용에 맞춘 큰 사이즈) */
-:root { --career-ease: cubic-bezier(.2,.8,.2,1); --career-tint: rgb(169 186 203 / 16%); }
+:root { --card-pad-x: 56px; --career-ease: cubic-bezier(.2,.8,.2,1); --career-tint: rgb(169 186 203 / 16%); }
 .career-list { list-style:none; margin:0; padding:0; display:grid; gap:14px; }
-.career-card { position:relative; overflow:hidden; isolation:isolate; padding:30px 36px 32px 28px; border:1px solid #252c33; border-radius:12px; background:#131619; transition:transform .3s var(--career-ease), border-color .3s, box-shadow .3s; }
+.career-card { position:relative; overflow:hidden; isolation:isolate; padding:32px var(--card-pad-x) 34px; border:1px solid #252c33; border-radius:12px; background:#131619; transition:transform .3s var(--career-ease), border-color .3s, box-shadow .3s; }
 .career-card::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(270deg, var(--career-tint), transparent 70%); transform:scaleX(0); transform-origin:right; transition:transform .45s var(--career-ease); }
 .career-head { display:grid; grid-template-columns:64px minmax(0,1fr) auto; gap:22px; align-items:center; }
 .career-logo { width:64px; height:64px; display:grid; place-items:center; border:1px solid #30363d; border-radius:10px; background:#0d0e0f; font-size:15px; font-weight:700; letter-spacing:.5px; color:#8997a6; transition:transform .35s cubic-bezier(.3,1.4,.5,1), color .3s, border-color .3s; }
@@ -80,13 +80,13 @@ html[lang=en] .about-page h1 { font-size:clamp(58px,8vw,112px); letter-spacing:-
 .career-meta { text-align:right; font-size:13px; color:#778592; font-variant-numeric:tabular-nums; transition:color .3s; }
 .career-meta time, .career-meta span { display:block; }
 .career-meta span { margin-top:4px; }
-.career-points { list-style:none; margin:22px 0 0; padding:20px 0 0 86px; border-top:1px solid #20262c; display:grid; gap:10px; }
+.career-points { list-style:none; margin:22px 0 0; padding:20px 0 0; border-top:1px solid #20262c; display:grid; gap:10px; }
 .career-points li { position:relative; max-width:1000px; padding-left:20px; font-size:14px; line-height:1.75; color:#aab5c0; transition:color .3s; }
 .career-points li::before { content:""; position:absolute; left:0; top:.8em; width:8px; height:1px; background:#5d6976; transition:background .3s, width .3s var(--career-ease); }
 @media (hover:hover) {
   .career-card:hover { transform:translateX(-6px); border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
   .career-card:hover::before { transform:scaleX(1); }
-  .career-card:hover .career-logo { transform:scale(1.1) rotate(3deg); color:var(--accent); border-color:var(--accent); }
+  .career-card:hover .career-logo { transform:scale(1.1); color:var(--accent); border-color:var(--accent); }
   .career-card:hover .career-meta { color:#e1e6ec; }
   .career-card:hover .career-points li { color:#c9d2dc; }
   .career-card:hover .career-points li::before { background:var(--accent); width:12px; }
@@ -101,7 +101,7 @@ html[lang=en] .about-page h1 { font-size:clamp(58px,8vw,112px); letter-spacing:-
   .career-card:hover .career-logo { transform:none; }
 }
 @media (max-width:760px) {
-  .career-card { padding:22px 20px; }
+  .career-card { padding:24px var(--card-pad-x); }
   .career-head { grid-template-columns:48px minmax(0,1fr); gap:14px; }
   .career-logo { width:48px; height:48px; font-size:13px; }
   .career-title strong { font-size:21px; }
@@ -116,8 +116,22 @@ html[lang] .about-page h1 { font-weight:700; }
 html[lang] .about-page h1 .serif { font-weight:500; }
 /* 커리어 섹션: 좌측 제목(글자 폭만큼) + 우측 카드 목록 */
 .career-section { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:24px clamp(32px,4vw,64px); align-items:start; padding-top:40px; }
-.career-section > h2 { margin:0; font-size:clamp(26px,2.6vw,38px); line-height:1.08; letter-spacing:-.5px; font-weight:600; color:#e1e6ec; }
+.career-section > h2 { margin:0; font-size:clamp(18px,1.82vw,26.6px); line-height:1.08; letter-spacing:1px; font-weight:600; color:#e1e6ec; }
 @media (max-width:1000px) {
   .career-section { grid-template-columns:1fr; }
   .career-section > h2 br { display:none; }
 }
+/* 경력·스킬·언어·학력 섹션이 좌측 제목 열 폭을 공유 (카드 시작선 정렬) */
+.resume-grid { display:grid; grid-template-columns:max-content minmax(0,1fr); column-gap:clamp(32px,4vw,64px); }
+.resume-grid > .career-section { grid-column:1 / -1; grid-template-columns:subgrid; }
+@media (max-width:1000px) { .resume-grid { grid-template-columns:minmax(0,1fr); } }
+/* 로고 타일 없는 카드 (스킬·언어) */
+.career-card--plain .career-head { grid-template-columns:minmax(0,1fr) auto; }
+.career-card--plain .career-title strong { font-size:22px; }
+.career-card--plain .career-meta { font-size:14px; }
+.career-points b { font-weight:600; color:#e1e6ec; }
+@media (max-width:760px) { .career-card--plain .career-head { grid-template-columns:minmax(0,1fr); } .career-card--plain .career-meta { grid-column:1; } }
+@media (max-width:760px) { :root { --card-pad-x: 28px; } }
+/* 소개 페이지: 제목(JAY LEAD UX/UI DESIGNER)과 소개글 사이 간격 절반 (75px → 37.5px) */
+.about-page .about-hero { padding-bottom:20px; }
+.about-page .about-copy { padding-top:17.5px; }

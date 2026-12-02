@@ -28,7 +28,9 @@ window.portfolioProjects.push({
     },
     {
       "vimeo": "1206697396",
-      "ratio": "4 / 3",
+      "ratio": "16 / 9",
+      "padBottom": 20.14,
+      "padBackground": "linear-gradient(#070707, #010101)",
       "alt": { "ko": "커브드 HUD 플레이 영상", "en": "Curved HUD gameplay video" }
     }
   ]

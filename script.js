@@ -66,7 +66,7 @@ function renderMedia(project, media) {
   } else if (media.vimeo || media.embed) {
     // "vimeo": 영상 번호, "embed": 영상 주소, "ratio": 가로 / 세로 비율
     const frame = document.createElement('iframe');
-    frame.src = media.vimeo ? `https://player.vimeo.com/video/${media.vimeo}?badge=0&autopause=0` : media.embed;
+    frame.src = media.vimeo ? `https://player.vimeo.com/video/${media.vimeo}?badge=0&autopause=0&transparent=0` : media.embed;
     frame.title = media.alt?.[locale] || '';
     frame.loading = 'lazy';
     frame.allow = 'autoplay; fullscreen; picture-in-picture';
@@ -75,6 +75,14 @@ function renderMedia(project, media) {
     frame.style.aspectRatio = media.ratio || '16 / 9';
     if (media.maxWidth) frame.style.maxWidth = `${media.maxWidth}px`;
     figure.append(frame);
+    // "padBottom": 영상 아래 여백. 폭 대비 % (예: 20 → 폭의 20%)
+    // "padBackground": 여백 색 (CSS 값, 그라데이션 가능). 생략 시 검정
+    if (media.padBottom) {
+      const pad = document.createElement('div');
+      pad.style.paddingTop = `${media.padBottom}%`; // %는 폭 기준이라 화면 크기에 맞춰 함께 줄어듦
+      pad.style.background = media.padBackground || '#000';
+      figure.append(pad);
+    }
   } else {
     const image = projectImage(project, media, '');
     image.loading = 'lazy';

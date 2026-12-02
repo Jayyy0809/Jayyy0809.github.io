@@ -17,6 +17,11 @@ window.siteConfig = {
     { label: { ko: 'GitHub', en: 'GitHub' }, href: 'https://github.com/Jayyy0809', arrow: true }
   ],
 
+  // 프로젝트 카드 클릭 시 뜨는 팝업
+  modal: {
+    width: 1600          // 팝업 최대 좌우 폭(px). 화면이 더 좁으면 화면 폭에 맞춤. 이전 값 800
+  },
+
   // 배경 도트 (dots.js에서 사용)
   dots: {
     shape: 'square',     // 도트 모양: 'square'(네모) 또는 'circle'(원)

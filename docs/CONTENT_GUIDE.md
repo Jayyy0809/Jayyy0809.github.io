@@ -13,19 +13,18 @@ theme.css                   강조색·아웃라인·도트 색상
 style.css                   레이아웃·기본 스타일
 projects.js                 프로젝트 목록 초기화
 projects/
-  orbit/
-    project.js              이 프로젝트의 정보·번역·이미지 목록
+  battle-royale/
+    project.js              이 프로젝트의 정보·번역·이미지·영상 목록
     images/
-      cover.webp            카드 및 상세 상단 대표 이미지
-      detail-01.webp        상세 이미지 1
-      detail-02.webp        상세 이미지 2
-  form/                     같은 구조
-  field/
-  parallel/
+      cover.webp            카드 썸네일 (팝업에는 표시 안 함)
+      detail-01.webp        팝업 이미지 1 (소개)
+      detail-02.webp        팝업 이미지 2
+      detail-03.webp        팝업 이미지 3
+  unreal-hud/               같은 구조
 docs/CONTENT_GUIDE.md        이 문서
 ```
 
-현재 이미지 폴더는 비어 있고 `cover: null`, `gallery: []`입니다. 실제 이미지가 준비되기 전에는 기존 CSS 콘셉트 아트워크가 표시됩니다. 아래 예시 파일명만 입력하면 이미지가 자동 생성되는 것은 아닙니다.
+현재 프로젝트는 Behance(https://www.behance.net/kimmmjay0809)에서 가져온 2개입니다. `cover`가 없거나 이미지 로딩 전에는 `theme` 배경색과 카드에 적힌 글자가 표시됩니다. 아래 예시 파일명만 입력하면 이미지가 자동 생성되는 것은 아닙니다.
 
 ## 이름·이미지 규칙
 
@@ -40,7 +39,7 @@ docs/CONTENT_GUIDE.md        이 문서
 
 ## 기존 프로젝트 수정
 
-1. `projects/orbit/project.js`를 엽니다.
+1. `projects/battle-royale/project.js`처럼 해당 프로젝트의 `project.js`를 엽니다.
 2. `title`, `subtitle`, `description`, `category`는 영어, `ko` 안의 항목은 한국어입니다. 한국어 제목을 별도로 쓰려면 `ko.title`을 추가합니다.
 3. 해당 프로젝트의 `images/` 폴더에 이미지를 넣습니다.
 4. `cover`와 `gallery`를 아래 형식으로 작성합니다. 경로는 해당 프로젝트 폴더 기준입니다.
@@ -48,7 +47,9 @@ docs/CONTENT_GUIDE.md        이 문서
 ```js
 "cover": {
   "src": "images/cover.webp",
-  "alt": { "ko": "Orbit 앱의 메인 화면", "en": "Orbit app home screen" }
+  "alt": { "ko": "Orbit 앱의 메인 화면", "en": "Orbit app home screen" },
+  "position": "50% 0%",  // 선택. 카드 썸네일에서 보일 영역 (가로% 세로%). 0%=위/왼쪽, 100%=아래/오른쪽
+  "showInDetail": true   // 선택. true면 팝업 맨 위에도 표시. 기본은 카드 썸네일로만 사용
 },
 "gallery": [
   {
@@ -59,14 +60,34 @@ docs/CONTENT_GUIDE.md        이 문서
 ]
 ```
 
+### 영상·외부 링크
+
+`gallery`에는 이미지 대신 Vimeo 영상도 넣을 수 있습니다. 배열 순서대로 이미지와 섞어서 표시됩니다.
+
+```js
+{
+  "vimeo": "1206697396",          // vimeo.com/ 뒤의 영상 번호
+  "ratio": "16 / 9",              // 영상 가로 / 세로 비율 (생략 시 16 / 9)
+  "alt": { "ko": "플레이 영상", "en": "Gameplay video" },
+  "caption": { "ko": "선택 사항", "en": "Optional" }
+}
+```
+
+| 항목 | 설명 |
+| --- | --- |
+| `"link"` | 상세 창 하단에 'Behance에서 보기 ↗' 링크 표시. 원본 게시물 URL |
+| `"demo": true` | 선택. 예시용 가짜 프로젝트일 때만 사용. 상세 창에 '예시 콘셉트' 표시와 안내 문구가 붙음 |
+| `"year"` | 연도(예: `"2026"`). 상세 창 카테고리 옆에 표시 |
+| `"theme": "game"` | 어두운 표지용 카드 테마. 이미지 로딩 전 배경과 라벨 색 |
+
 카드와 상세 창 모두 이 파일의 문구로 갱신됩니다. JS가 꺼진 상태에서도 최신 문구를 보여주려면 `ko/index.html`과 `en/index.html`의 카드 문구도 함께 맞춥니다. 없는 이미지 경로를 입력하면 대표 이미지는 CSS 아트워크를 유지하고, 상세 이미지는 표시하지 않습니다. 잘못된 경로가 없는지 반드시 확인합니다.
 
 ## 프로젝트 추가·삭제
 
-1. 기존 프로젝트 폴더 하나를 복사해 새 ID로 바꿉니다. `project.js`의 `id`도 변경합니다. `theme`은 현재 지원하는 `orbit`, `form`, `field`, `parallel` 중 하나를 유지하거나 새 CSS를 만듭니다.
+1. 기존 프로젝트 폴더 하나를 복사해 새 ID로 바꿉니다. `project.js`의 `id`도 변경합니다. `theme`은 현재 지원하는 `game`을 유지하거나 새 CSS를 만듭니다.
 2. 두 언어 HTML에서 `projects.js` 뒤, `script.js` 앞에 `<script src="../projects/my-project/project.js"></script>`를 추가합니다. 삭제할 때는 해당 태그를 제거합니다.
 3. 두 HTML의 `.grid` 안에 기존 프로젝트 버튼을 복사하고 `data-project="my-project"`로 맞춥니다. 삭제할 때는 해당 버튼을 제거합니다. HTML 카드 순서가 화면 순서입니다.
-4. 두 HTML의 총 개수·상단 번호·전체 필터 숫자를 새 프로젝트 수에 맞춥니다. 카테고리를 추가하면 필터의 `data-category`도 영어 `category`와 일치하도록 추가합니다. 한국어 표시명은 자유롭게 번역합니다.
+4. 두 HTML의 총 개수·섹션 번호(01—06)·전체 필터 숫자를 새 프로젝트 수에 맞춥니다. 우측 상단 '작업' 탭 숫자는 카드 수로 자동 계산됩니다. 카테고리를 추가하면 필터의 `data-category`도 영어 `category`와 일치하도록 추가합니다. 한국어 표시명은 자유롭게 번역합니다.
 
 새 프로젝트마다 스크립트 1개와 카드 1개씩 두 HTML에 등록하는 명시적 구조입니다. 자동 파일 검색·빌드·서버에 의존하지 않습니다.
 
@@ -82,11 +103,10 @@ docs/CONTENT_GUIDE.md        이 문서
 | `--focus-color` | 일반 링크·버튼의 키보드 포커스 |
 | `--dot-rgb` | 도트 RGB 값. `169, 190, 178`처럼 쉼표로 구분 |
 
-카드는 터치로 누를 때도 강조됩니다. 클릭·터치 파동은 도트를 방사형으로 밀어내고 밝게 하며 약 1.2초 후 사라집니다. 연속 파동은 최대 6개입니다. 터치 스크롤을 막지 않으며, Motion 꺼짐·OS 동작 줄이기에서는 도트 효과를 모두 중지합니다. 마우스 근접 반응은 정밀 포인터 기기에서만 실행합니다.
+카드는 터치로 누를 때도 강조됩니다. 클릭·터치 파동은 도트를 방사형으로 밀어내고 밝게 하며 `site-config.js`의 `waveDuration`(현재 0.9초) 후 사라집니다. 연속 파동은 최대 6개입니다. 터치 스크롤을 막지 않으며, Motion 꺼짐·OS 동작 줄이기에서는 도트 효과를 모두 중지합니다. 마우스 근접 반응은 정밀 포인터 기기에서만 실행합니다.
 
 ## 수정 후 확인
 
 - 두 언어 HTML을 직접 열어 카드·상세 설명·이미지·캡션을 확인합니다.
 - 필터, 키보드 Tab·Enter·Escape, 모바일 폭과 터치, Motion 끄기를 확인합니다.
 - 코드와 이미지를 함께 커밋·push합니다. Actions의 배포 성공 후 공개 페이지를 확인합니다.
-- 현재 데모 프로젝트와 예시 경력 문구는 실제 작업으로 교체한 뒤 최종 포트폴리오로 사용합니다.

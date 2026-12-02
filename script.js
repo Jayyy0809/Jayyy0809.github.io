@@ -12,6 +12,8 @@ function projectImage(project, media, className) {
   image.src = new URL(`../projects/${project.id}/${media.src}`, location.href).href;
   return image;
 }
+// 팝업 좌우 폭: site-config.js의 modal.width 값을 CSS 변수로 전달
+if (window.siteConfig?.modal?.width) document.documentElement.style.setProperty('--modal-width', `${window.siteConfig.modal.width}px`);
 // One project file supplies both the static card's updated copy and its dialog.
 document.querySelectorAll('.project[data-project]').forEach(card => {
   const project = projects.find(item => item.id === card.dataset.project);
@@ -23,6 +25,7 @@ document.querySelectorAll('.project[data-project]').forEach(card => {
   card.setAttribute('aria-label', korean ? `${content.title || project.title} 살펴보기` : `Explore ${project.title}`);
   if (project.cover) {
     const image = projectImage(project, project.cover, 'project-cover');
+    if (project.cover.position) image.style.objectPosition = project.cover.position; // 카드 썸네일에서 보일 영역
     image.addEventListener('load', () => card.querySelector('.art-object').replaceChildren(image));
   }
 });
@@ -34,12 +37,35 @@ function renderGallery(project) {
     document.querySelector('#project-description').after(gallery);
   }
   gallery.replaceChildren();
+  dialog.querySelector('.project-link')?.remove();
+  if (project.link) {
+    const link = document.createElement('a');
+    link.className = 'project-link';
+    link.href = project.link;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = korean ? 'Behance에서 보기 ↗' : 'View on Behance ↗';
+    gallery.after(link);
+  }
   for (const media of project.gallery || []) {
     const figure = document.createElement('figure');
-    const image = projectImage(project, media, '');
-    image.loading = 'lazy';
-    image.addEventListener('error', () => figure.remove());
-    figure.append(image);
+    if (media.vimeo) {
+      // Vimeo 영상: "vimeo"에 영상 번호, "ratio"에 가로 / 세로 비율
+      const frame = document.createElement('iframe');
+      frame.src = `https://player.vimeo.com/video/${media.vimeo}?badge=0&autopause=0`;
+      frame.title = media.alt?.[locale] || '';
+      frame.loading = 'lazy';
+      frame.allow = 'autoplay; fullscreen; picture-in-picture';
+      frame.allowFullscreen = true;
+      frame.className = 'project-video';
+      frame.style.aspectRatio = media.ratio || '16 / 9';
+      figure.append(frame);
+    } else {
+      const image = projectImage(project, media, '');
+      image.loading = 'lazy';
+      image.addEventListener('error', () => figure.remove());
+      figure.append(image);
+    }
     if (media.caption?.[locale]) {
       const caption = document.createElement('figcaption');
       caption.textContent = media.caption[locale];
@@ -66,7 +92,10 @@ document.querySelectorAll('.project[data-project]').forEach(card => {
     const project = projects.find(item => item.id === card.dataset.project);
     const content = korean ? project.ko : project;
     opener = card;
-    document.querySelector('#project-category').textContent = korean ? `예시 콘셉트 / ${content.category}` : `CONCEPT STUDY / ${project.category}`;
+    const prefix = project.demo ? (korean ? '예시 콘셉트 / ' : 'CONCEPT STUDY / ') : '';
+    document.querySelector('#project-category').textContent = `${prefix}${content.category}${project.demo ? '' : ` / ${project.year}`}`;
+    dialog.querySelector('.placeholder-note').hidden = !project.demo;
+    document.querySelector('#project-about').textContent = project.demo ? (korean ? '콘셉트 소개' : 'About this concept') : (korean ? '프로젝트 소개' : 'About this project');
     document.querySelector('#project-title').textContent = content.title || project.title;
     document.querySelector('#project-subtitle').textContent = content.subtitle;
     document.querySelector('#project-description').textContent = content.description;
@@ -75,7 +104,9 @@ document.querySelectorAll('.project[data-project]').forEach(card => {
     const fallback = document.createElement('span');
     fallback.textContent = content.title || project.title;
     art.replaceChildren(fallback);
-    if (project.cover) {
+    // 팝업 상단 대표 이미지: 카드 썸네일과 겹치지 않도록 기본은 숨김. cover.showInDetail: true면 표시
+    art.hidden = !(project.cover?.showInDetail) && !!project.cover;
+    if (project.cover?.showInDetail) {
       const image = projectImage(project, project.cover, '');
       image.addEventListener('load', () => { if (dialog.dataset.project === project.id) art.replaceChildren(image); });
     }
@@ -92,6 +123,7 @@ dialog.addEventListener('click', event => {
 });
 dialog.addEventListener('close', () => {
   document.body.style.overflow = '';
+  dialog.querySelector('.project-gallery')?.replaceChildren(); // 창을 닫으면 재생 중인 영상도 정지
   opener?.focus();
 });
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

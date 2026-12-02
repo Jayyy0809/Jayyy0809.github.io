@@ -20,3 +20,13 @@ a:focus-visible,button:focus-visible { outline-color: var(--focus-color); }
 .project-gallery { display:grid;gap:24px; }
 .project-gallery figure { margin:0; }.project-gallery img{display:block;width:100%;height:auto}
 .project-gallery figcaption{color:#a4afa5;font-size:12px;line-height:1.6;margin-top:8px}
+.project-video { display:block;width:100%;height:auto;border:0;background:#000; }
+.project-link { display:inline-block;margin-top:28px;font-size:13px;border-bottom:1px solid currentColor;padding-bottom:4px; }
+/* 게임 UI 프로젝트 카드: 어두운 표지 위에서 라벨이 보이도록 밝은 글자 */
+.game { background:#18191b;color:#e6e9e3; }
+.game b { position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:96px;font-weight:500;letter-spacing:-6px;line-height:.9; }
+.game .art-label { z-index:3;text-shadow:0 1px 6px #000c; }
+.art .project-cover { position:absolute;inset:0; }
+/* 팝업 좌우 폭. 값은 site-config.js의 modal.width에서 수정 (여기 값은 설정이 없을 때의 기본값) */
+:root { --modal-width: 1600px; }
+.modal { width:min(var(--modal-width),100%); max-width:calc(100vw - 40px); }

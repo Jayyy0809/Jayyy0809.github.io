@@ -111,3 +111,6 @@ html[lang=en] .about-page h1 { font-size:clamp(58px,8vw,112px); letter-spacing:-
 /* 소개 페이지 JAY 자간: 오른쪽 LEAD UX/UI DESIGNER(40px에 4px = 0.1em)와 같은 비율 */
 html[lang] .about-page h1 { letter-spacing:0.1em; }
 html[lang] .about-page h1 .serif { letter-spacing:4px; }
+/* 소개 페이지 JAY 볼드 (오른쪽 LEAD UX/UI DESIGNER는 기존 굵기 유지) */
+html[lang] .about-page h1 { font-weight:700; }
+html[lang] .about-page h1 .serif { font-weight:500; }

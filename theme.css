@@ -177,3 +177,4 @@ header, footer { padding-left:calc(min(100%, 1480px) * .06); padding-right:calc(
 .project-info .meta { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:12px; margin-bottom:8px; }
 .project-info .meta span { color:#8c92a6; }
 .project-info .meta .meta-role { color:inherit; font-weight:500; }
+.section-heading { padding-top:50px; }

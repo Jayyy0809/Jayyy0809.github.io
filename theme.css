@@ -30,3 +30,10 @@ a:focus-visible,button:focus-visible { outline-color: var(--focus-color); }
 /* 팝업 좌우 폭. 값은 site-config.js의 modal.width에서 수정 (여기 값은 설정이 없을 때의 기본값) */
 :root { --modal-width: 1600px; }
 .modal { width:min(var(--modal-width),100%); max-width:calc(100vw - 40px); }
+/* 팝업 이미지는 원본 크기보다 확대하지 않음 */
+.project-gallery img { width:auto;max-width:100%;margin:0 auto; }
+.project-video { margin:0 auto; }
+.media-row { display:flex;gap:16px;justify-content:center;align-items:flex-start; }
+.media-row figure { margin:0;flex:0 1 auto;min-width:0; }
+@media (max-width:760px) { .media-row { flex-direction:column;align-items:center; } }
+.media-row img { width:100%; }

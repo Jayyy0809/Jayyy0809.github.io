@@ -47,32 +47,41 @@ function renderGallery(project) {
     link.textContent = korean ? 'Behance에서 보기 ↗' : 'View on Behance ↗';
     gallery.after(link);
   }
-  for (const media of project.gallery || []) {
-    const figure = document.createElement('figure');
-    if (media.vimeo) {
-      // Vimeo 영상: "vimeo"에 영상 번호, "ratio"에 가로 / 세로 비율
-      const frame = document.createElement('iframe');
-      frame.src = `https://player.vimeo.com/video/${media.vimeo}?badge=0&autopause=0`;
-      frame.title = media.alt?.[locale] || '';
-      frame.loading = 'lazy';
-      frame.allow = 'autoplay; fullscreen; picture-in-picture';
-      frame.allowFullscreen = true;
-      frame.className = 'project-video';
-      frame.style.aspectRatio = media.ratio || '16 / 9';
-      figure.append(frame);
-    } else {
-      const image = projectImage(project, media, '');
-      image.loading = 'lazy';
-      image.addEventListener('error', () => figure.remove());
-      figure.append(image);
-    }
-    if (media.caption?.[locale]) {
-      const caption = document.createElement('figcaption');
-      caption.textContent = media.caption[locale];
-      figure.append(caption);
-    }
-    gallery.append(figure);
+  for (const media of project.gallery || []) gallery.append(renderMedia(project, media));
+}
+// 팝업 갤러리 항목 하나: 이미지 / Vimeo / 기타 영상(embed) / 가로 나열(row)
+function renderMedia(project, media) {
+  const figure = document.createElement('figure');
+  if (media.row) {
+    // "row": [항목, 항목, ...] → 가로로 나란히 배치 (Behance 그리드와 동일)
+    figure.className = 'media-row';
+    for (const item of media.row) figure.append(renderMedia(project, item));
+  } else if (media.vimeo || media.embed) {
+    // "vimeo": 영상 번호, "embed": 영상 주소, "ratio": 가로 / 세로 비율
+    const frame = document.createElement('iframe');
+    frame.src = media.vimeo ? `https://player.vimeo.com/video/${media.vimeo}?badge=0&autopause=0` : media.embed;
+    frame.title = media.alt?.[locale] || '';
+    frame.loading = 'lazy';
+    frame.allow = 'autoplay; fullscreen; picture-in-picture';
+    frame.allowFullscreen = true;
+    frame.className = 'project-video';
+    frame.style.aspectRatio = media.ratio || '16 / 9';
+    if (media.maxWidth) frame.style.maxWidth = `${media.maxWidth}px`;
+    figure.append(frame);
+  } else {
+    const image = projectImage(project, media, '');
+    image.loading = 'lazy';
+    image.addEventListener('error', () => figure.remove());
+    // 가로 나열 안에서는 이미지 비율대로 폭을 나눠 높이를 맞춤
+    image.addEventListener('load', () => { figure.style.flex = `${image.naturalWidth / image.naturalHeight} 1 0`; });
+    figure.append(image);
   }
+  if (media.caption?.[locale]) {
+    const caption = document.createElement('figcaption');
+    caption.textContent = media.caption[locale];
+    figure.append(caption);
+  }
+  return figure;
 }
 document.querySelectorAll('.filters button').forEach(button => {
   button.addEventListener('click', () => {

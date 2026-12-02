@@ -180,3 +180,4 @@ header, footer { padding-left:calc(min(100%, 1480px) * .06); padding-right:calc(
 .section-heading { padding-top:50px; }
 .work { padding-top:19px; }
 .about-page main::before { content:""; display:block; border-top:1px solid #303d4a; margin:19px 6% 0; }
+.about-page .about-copy { padding-bottom:81px; }

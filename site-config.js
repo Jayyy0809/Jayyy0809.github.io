@@ -34,7 +34,7 @@ window.siteConfig = {
 
     // 마우스 호버 효과
     hoverRadius: 100,    // 볼록해지는 영역의 반경(px)
-    hoverPush: 14,       // 도트가 밀려나는 거리(px) = 볼록함의 세기
+    hoverPush: 8,        // 도트가 밀려나는 거리(px) = 볼록함의 세기
 
     // 클릭·터치 웨이브 효과
     waveRadius: 300,     // 웨이브가 퍼져나가 끝나는 반경(px)

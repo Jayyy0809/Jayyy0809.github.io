@@ -29,7 +29,7 @@ window.siteConfig = {
   // 배경 도트 (dots.js에서 사용)
   dots: {
     shape: 'square',     // 도트 모양: 'square'(네모) 또는 'circle'(원)
-    spacing: 15,         // 도트 사이 간격(px)
+    spacing: 20,         // 도트 사이 간격(px)
     size: 2,             // 기본 도트 크기(px)
 
     // 마우스 호버 효과

@@ -32,7 +32,7 @@
       }
       p.x += (tx - p.x) * .13; p.y += (ty - p.y) * .13;
       if (Math.abs(tx - p.x) + Math.abs(ty - p.y) > .1) moving = true;
-      context.fillStyle = `rgba(${dotColor},${.17 + Math.max(influence, glow) * .55})`;
+      context.fillStyle = `rgba(${dotColor},${.06 + Math.max(influence, glow) * .275})`;
       const size = cfg.size + Math.max(influence, glow) * 1.8;
       if (cfg.shape === 'circle') { context.beginPath(); context.arc(p.x, p.y, size / 2, 0, Math.PI * 2); context.fill(); }
       else context.fillRect(p.x - size / 2, p.y - size / 2, size, size);

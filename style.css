@@ -19,3 +19,18 @@ html[lang=ko]{font-family:'DM Sans','Noto Sans KR','Malgun Gothic',sans-serif;wo
 html[data-motion=false] .project:hover .art-object{transform:none}
 @media(prefers-reduced-motion:reduce){.project:hover .art-object{transform:none}}
 @media(max-width:760px){nav{gap:12px;flex-wrap:wrap;justify-content:flex-end}.language-switch{gap:6px}header{gap:16px}html[lang=ko] h1{font-size:clamp(50px,10vw,78px)}.hero-star{font-size:56px}}
+
+/* Dark blue / charcoal / gray palette. */
+:root{color-scheme:dark;background:#0d0e0f;color:#e1e6ec}
+body{background:#0d0e0f;color:#e1e6ec}
+.hero-bottom p,.project-info p,.about p,.modal-subtitle{color:#9aa7b5}
+.section-heading{border-color:#303d4a}.section-heading h2 span,.count,.draft,footer>span{color:#8997a6}
+.hero-star,.dot{color:#a9bacb}.dot{background:#a9bacb}
+.filters button{border-color:#3a4856;color:#c5ced8}.filters button[aria-pressed=true]{background:#a9bacb;color:#15202a;border-color:#a9bacb}
+.discover{border-color:#59636d}.about{background:#151a1f}.circle-link{border-color:#59636d}.circle-link:hover{background:#252c33}
+.view{background:#20262c;color:#e1e6ec}.modal{background:#14191e;color:#e1e6ec}.placeholder-note{border-color:#343b42;color:#9aa7b5}.skip{background:#20262c;color:#fff}
+.project:hover .art-object,.project:hover .project-cover,.project:focus-visible .art-object,.project:focus-visible .project-cover{opacity:1!important;filter:none!important;mix-blend-mode:normal}
+.project::before,.project::after,.project .art::before,.project .art::after{background:transparent!important;opacity:0!important;content:none!important}
+.language-switch>span{color:#65788b}.language-switch a{color:#8fa1b3}.language-switch a[aria-current]{color:#e1e6ec}
+.orbit,.form,.field,.parallel,.game{background:#202c38;color:#dce3ea}
+.orbit i{border-color:#64788d}.form{background:#29333e;color:#d4dce4}.form i{border-color:#8799aa}.field{background:#3b4a59;color:#e0e6eb}.field i{background:#718397}.field i:nth-child(2){background:#91a0ae}.field i:nth-child(3){background:#526273}.parallel{background:#344453;color:#e0e6eb}.parallel i{background:linear-gradient(120deg,#b8c3cd,#506579)}

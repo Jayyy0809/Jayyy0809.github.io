@@ -1,10 +1,10 @@
 /* Edit these values to change shared interaction colors. */
 :root {
-  --accent: #c6e4a7;
+  --accent: #a9bacb;
   --card-outline: var(--accent);
-  --card-glow: rgb(198 228 167 / 18%);
+  --card-glow: rgb(169 186 203 / 18%);
   --focus-color: var(--accent);
-  --dot-rgb: 169, 190, 178;
+  --dot-rgb: 151, 169, 188;
 }
 .project { border-radius: 3px; outline: 2px solid transparent; outline-offset: 8px; transition: outline-color .2s, box-shadow .2s; }
 @media (hover: hover) {
@@ -23,7 +23,7 @@ a:focus-visible,button:focus-visible { outline-color: var(--focus-color); }
 .project-video { display:block;width:100%;height:auto;border:0;background:#000; }
 .project-link { display:inline-block;margin-top:28px;font-size:13px;border-bottom:1px solid currentColor;padding-bottom:4px; }
 /* 게임 UI 프로젝트 카드: 어두운 표지 위에서 라벨이 보이도록 밝은 글자 */
-.game { background:#18191b;color:#e6e9e3; }
+.game { background:#202c38;color:#dce3ea; }
 .game b { position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:96px;font-weight:500;letter-spacing:-6px;line-height:.9; }
 .game .art-label { z-index:3;text-shadow:0 1px 6px #000c; }
 .art .project-cover { position:absolute;inset:0; }

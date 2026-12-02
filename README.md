@@ -52,6 +52,8 @@ nav: [
 | `background` | `'transparent'` | 팝업 배경색. `'transparent'`는 배경 없음, 예전 초록 배경은 `'#19221c'` |
 | `imageGap` | `0` | 팝업 이미지 사이 간격(px). 0이면 Behance처럼 이어 붙음 |
 
+팝업에는 이미지·영상만 표시합니다. 제목·설명·Behance 링크 텍스트는 theme.css의 '팝업: 텍스트 없이 이미지만 표시' 규칙으로 숨겨 두었고, 각 `project.js`의 문구는 그대로 남아 있어 규칙을 지우면 다시 보입니다. 닫기(✕)는 화면 우상단, 스크롤바는 배경·화살표 없는 6px 폭입니다(theme.css 하단).
+
 ## 배경 도트 설정
 site-config.js의 `dots`에서 수치를 조절합니다.
 

@@ -42,3 +42,16 @@ a:focus-visible,button:focus-visible { outline-color: var(--focus-color); }
 .modal { background: var(--modal-bg); box-shadow: none; }
 .project-gallery { gap: var(--modal-gap); }
 .project-gallery figure, .project-gallery img, .project-video { display:block; }
+/* 팝업: 텍스트 없이 이미지만 표시 (제목은 화면 낭독기용으로만 유지) */
+.modal { padding:0; }
+#project-category, #project-subtitle, #project-about, #project-description, .placeholder-note, .project-link { display:none!important; }
+#project-title { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0; }
+/* 닫기 버튼: 팝업 바깥 화면 우상단 (Behance와 동일) */
+.modal .close { position:fixed;top:14px;right:20px;z-index:5;font-size:26px;line-height:1;padding:6px;color:#fff;background:none;border:0; }
+/* 팝업 스크롤바: 배경·화살표 없이 얇게 (기본 폭의 절반) */
+/* Firefox 전용 (Chrome은 이 속성이 있으면 아래 세부 설정을 무시하므로 분리) */
+@supports not selector(::-webkit-scrollbar) { .modal { scrollbar-width:thin; scrollbar-color:#ffffff55 transparent; } }
+.modal::-webkit-scrollbar { width:6px; }
+.modal::-webkit-scrollbar-track { background:transparent; }
+.modal::-webkit-scrollbar-button { display:none; }
+.modal::-webkit-scrollbar-thumb { background:#ffffff55;border-radius:3px; }

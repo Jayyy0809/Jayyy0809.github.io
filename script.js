@@ -131,10 +131,10 @@ document.querySelectorAll('.project[data-project]').forEach(card => {
     document.body.style.overflow = 'hidden';
   });
 });
-// 팝업 스크롤 포인터: 세로 길이를 기본의 scrollThumbScale배로 (site-config.js modal)
+// 팝업 스크롤 포인터: 콘텐츠 양과 상관없이 항상 같은 세로 길이 (site-config.js modal.scrollThumbLength)
 {
   const modal = window.siteConfig?.modal || {};
-  const scale = modal.scrollThumbScale ?? 0.5;
+  const fixedLength = modal.scrollThumbLength ?? 80;
   if (modal.scrollThumbWidth) document.documentElement.style.setProperty('--thumb-width', `${modal.scrollThumbWidth}px`);
   const thumb = document.createElement('div');
   thumb.className = 'modal-thumb';
@@ -144,7 +144,7 @@ document.querySelectorAll('.project[data-project]').forEach(card => {
     const max = dialog.scrollHeight - dialog.clientHeight;
     thumb.hidden = max <= 0;
     if (max <= 0) return;
-    const length = Math.max(24, rect.height * (dialog.clientHeight / dialog.scrollHeight) * scale);
+    const length = Math.min(fixedLength, rect.height);
     thumb.style.height = `${length}px`;
     thumb.style.top = `${rect.top + (rect.height - length) * (dialog.scrollTop / max)}px`;
     thumb.style.left = `${rect.right + 6}px`;

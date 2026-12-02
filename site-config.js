@@ -22,7 +22,7 @@ window.siteConfig = {
     width: 1200,               // 팝업 최대 좌우 폭(px). 화면이 더 좁으면 화면 폭에 맞춤. 이전 값 800
     background: 'transparent', // 팝업 배경색. 'transparent'=배경 없음, 예전 초록 배경은 '#19221c'
     imageGap: 0,               // 팝업 이미지 사이 간격(px). 0이면 Behance처럼 이어 붙음
-    scrollThumbScale: 0.5,     // 스크롤 포인터 세로 길이 배율. 1=기본 길이, 0.5=절반
+    scrollThumbLength: 80,     // 스크롤 포인터 세로 길이(px). 콘텐츠 양과 상관없이 항상 동일
     scrollThumbWidth: 5        // 스크롤 포인터 좌우 폭(px)
   },
 

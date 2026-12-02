@@ -61,3 +61,10 @@ header nav { font-size:18.2px; font-weight:700; }
 header nav > a[aria-current="page"] { color:#a9bacb; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:7px; }
 header .language-switch, header .language-switch > span { font-size:13px; }
 header .language-switch a[aria-current] { color:#8fa1b3; text-decoration:none; }
+/* 소개 페이지 좌우 폭을 홈과 동일하게 (body 여백 대신 header·main에만 6% 여백) */
+.about-page { padding:0 0 70px; }
+.about-page main { padding:0 6%; }
+@media(max-width:760px){ .about-page { padding:0 0 45px; } }
+/* 영문 소개 페이지 제목 크기를 한글(html[lang=ko] h1)과 동일하게 */
+html[lang=en] .about-page h1 { font-size:clamp(58px,8vw,112px); letter-spacing:-4px; }
+@media(max-width:760px){ html[lang=en] .about-page h1 { font-size:clamp(50px,10vw,78px); } }

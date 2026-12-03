@@ -4,6 +4,10 @@
     const button = row.querySelector('.contact-copy');
     const address = row.querySelector('.contact-address');
     if (!button) return;
+    const email = 'zlspfmqk33@gmail.com';
+    button.dataset.copy = email;
+    const addressText = address?.querySelector('span');
+    if (addressText) addressText.textContent = email;
     const label = button.querySelector('span');
     const original = label.textContent;
     let timer;

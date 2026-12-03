@@ -15,8 +15,8 @@ window.siteConfig = {
   // button: true면 테두리 버튼으로 표시 (hover 시 글로우)
   nav: [
     { label: { ko: 'Work', en: 'Work' }, href: '#work', current: true },
-    { label: { ko: 'About', en: 'About' }, href: { ko: 'about.html', en: 'about.html' } },
-    { label: { ko: 'Contact', en: 'Contact' }, href: { ko: 'about.html#contact', en: 'about.html#contact' }, button: true }
+    { label: { ko: 'About', en: 'About' }, href: { ko: 'about', en: 'about' } },
+    { label: { ko: 'Contact', en: 'Contact' }, href: { ko: 'about#contact', en: 'about#contact' }, button: true }
   ],
 
   // 프로젝트 카드 클릭 시 뜨는 팝업

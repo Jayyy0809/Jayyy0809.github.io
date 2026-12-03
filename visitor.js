@@ -1,8 +1,28 @@
 // Discord visitor tracker (via Cloudflare Worker)
 //  - 방문 알림: 세션당 1회 (/visit)
-//  - 세션 요약: 본 페이지·프로젝트·머문 시간을 사이트를 떠날 때 전송 (/summary)
+//  - 방문 요약: 본 페이지·프로젝트·머문 시간을 사이트를 떠날 때 전송 (/summary)
 //  - 내 방문 제외: 주소 뒤에 ?notrack 을 붙여 한 번 접속하면 이 브라우저는 이후 알림 없음 (?track 으로 해제)
+// 사이트마다 아래 SITE 설정만 다르고, 나머지 코드는 두 사이트(HQVFX42 / Jay)가 동일합니다.
 (function () {
+  // ===============================================================
+  // 사이트별 설정
+  // ===============================================================
+  var SITE = {
+    fallbackTitle: "Jay Portfolio",
+    // true: 주소 해시(#profile 등)를 별도 페이지로 기록 (사용 안 함)
+    hashRoutes: false,
+    projectFromHash: null,
+    // 카드 클릭 → 팝업으로 프로젝트를 여는 방식
+    projectCards: {
+      card: ".project[data-project]", // 프로젝트 카드 (data-project = 프로젝트 id)
+      title: "h3",                    // 카드 안의 프로젝트 이름
+      dialog: "#project-dialog"       // 닫히면 열람 종료로 기록
+    }
+  };
+
+  // ===============================================================
+  // 공통 코드
+  // ===============================================================
   var ENDPOINT = "https://discord-notifier.ford6313.workers.dev";
 
   var store = function (storage, key, value) {
@@ -13,6 +33,9 @@
     } catch (e) {}
     return null;
   };
+
+  // iframe 안에 들어간 페이지(제작 기록 미리보기 등)는 기록하지 않음
+  try { if (window.self !== window.top) return; } catch (e) { return; }
 
   // ---------------------------------------------------------------
   // 1. 내 방문 제외 (?notrack / ?track)
@@ -102,7 +125,7 @@
       sid: Math.random().toString(36).slice(2, 8),
       start: Date.now(),
       entry: location.href,
-      title: document.title || "Jay Portfolio",
+      title: document.title || SITE.fallbackTitle,
       referrer: document.referrer || "",
       pages: [],
       projects: {},
@@ -112,8 +135,18 @@
   }
   var save = function () { store(sessionStorage, SESSION_KEY, JSON.stringify(session)); };
 
-  var page = location.pathname.replace(/index\.html$/, "");
-  if (session.pages[session.pages.length - 1] !== page) session.pages.push(page);
+  var recordPage = function () {
+    var page = location.pathname.replace(/index\.html$/, "");
+    if (SITE.hashRoutes) {
+      var route = location.hash.slice(1).split("/")[0];
+      if (route) page += "#" + route;
+    }
+    if (session.pages[session.pages.length - 1] !== page) {
+      session.pages.push(page);
+      save();
+    }
+  };
+  recordPage();
   save();
 
   // ---------------------------------------------------------------
@@ -139,44 +172,74 @@
   }
 
   // ---------------------------------------------------------------
-  // 6. 프로젝트 열람 기록 (팝업 열림 ~ 닫힘 시간)
+  // 6. 프로젝트 열람 기록 (열림 ~ 닫힘 시간)
   // ---------------------------------------------------------------
-  var openProject = null; // { id, name, since }
-  var closeProject = function () {
+  var openProject = null; // { key, since }
+  var leaveProject = function () {
     if (!openProject) return;
-    var record = session.projects[openProject.id];
-    record.sec += Math.round((Date.now() - openProject.since) / 1000);
+    session.projects[openProject.key].sec += Math.round((Date.now() - openProject.since) / 1000);
     openProject = null;
     save();
   };
-
-  document.addEventListener("click", function (event) {
-    var card = event.target.closest && event.target.closest(".project[data-project]");
-    if (!card) return;
-    closeProject();
-    var id = card.dataset.project;
-    var heading = card.querySelector("h3");
-    var name = (heading && heading.textContent.trim()) || id;
-    if (!session.projects[id]) {
-      session.projects[id] = { name: name, sec: 0, views: 0 };
-      session.order.push(id);
+  var enterProject = function (key, name) {
+    if (openProject && openProject.key === key) return;
+    leaveProject();
+    if (!session.projects[key]) {
+      session.projects[key] = { name: name, sec: 0, views: 0 };
+      session.order.push(key);
     }
-    session.projects[id].views += 1;
-    openProject = { id: id, since: Date.now() };
+    session.projects[key].views += 1;
+    openProject = { key: key, since: Date.now() };
     save();
-  });
+  };
 
-  var dialog = document.querySelector("#project-dialog");
-  if (dialog) dialog.addEventListener("close", closeProject);
+  // 6-1. 카드 클릭 → 팝업 방식
+  if (SITE.projectCards) {
+    document.addEventListener("click", function (event) {
+      var card = event.target.closest && event.target.closest(SITE.projectCards.card);
+      if (!card) return;
+      var heading = card.querySelector(SITE.projectCards.title);
+      var id = card.dataset.project;
+      enterProject(id, (heading && heading.textContent.trim()) || id);
+    });
+    var dialog = document.querySelector(SITE.projectCards.dialog);
+    if (dialog) dialog.addEventListener("close", leaveProject);
+  }
+
+  // 6-2. 주소 해시 방식 (#library/<id> 등)
+  if (SITE.hashRoutes) {
+    var lastHash = null;
+    var onRoute = function () {
+      if (location.hash === lastHash) return;
+      lastHash = location.hash;
+      recordPage();
+      var project = SITE.projectFromHash ? SITE.projectFromHash(location.hash) : null;
+      if (project) enterProject(project.key, project.name);
+      else leaveProject();
+    };
+    ["pushState", "replaceState"].forEach(function (method) {
+      var original = history[method];
+      history[method] = function () {
+        var result = original.apply(this, arguments);
+        onRoute();
+        return result;
+      };
+    });
+    window.addEventListener("hashchange", onRoute);
+    window.addEventListener("popstate", onRoute);
+    // 프로젝트 이름 데이터가 늦게 로드될 수 있어 첫 판정은 로드 후에
+    if (document.readyState === "complete") onRoute();
+    else window.addEventListener("load", onRoute);
+  }
 
   // ---------------------------------------------------------------
-  // 7. 세션 요약 (사이트를 떠나거나 탭을 숨길 때)
+  // 7. 방문 요약 (사이트를 떠나거나 탭을 숨길 때)
   // ---------------------------------------------------------------
-  // 사이트 안에서 페이지를 옮길 때는 요약을 보내지 않음
+  // 사이트 안에서 다른 페이지로 옮길 때는 요약을 보내지 않음
   var internalNavAt = 0;
   document.addEventListener("click", function (event) {
     var link = event.target.closest && event.target.closest("a[href]");
-    if (!link || link.target === "_blank") return;
+    if (!link || (link.target && link.target !== "_self" && link.target !== "_top")) return;
     try {
       var dest = new URL(link.href, location.href);
       if (dest.origin === location.origin && dest.pathname !== location.pathname) internalNavAt = Date.now();
@@ -187,9 +250,9 @@
     if (Date.now() - internalNavAt < 3000) return;
 
     // 아직 열려 있는 프로젝트는 지금까지의 시간을 포함
-    var projects = session.order.map(function (id) {
-      var p = session.projects[id];
-      var sec = p.sec + (openProject && openProject.id === id ? Math.round((Date.now() - openProject.since) / 1000) : 0);
+    var projects = session.order.map(function (key) {
+      var p = session.projects[key];
+      var sec = p.sec + (openProject && openProject.key === key ? Math.round((Date.now() - openProject.since) / 1000) : 0);
       return { name: p.name, sec: sec, views: p.views };
     });
     var totalSec = Math.round((Date.now() - session.start) / 1000);

@@ -35,6 +35,86 @@
   nodes.forEach(node => { node.nodeValue = node.nodeValue.replaceAll('UX/UI', 'UX•UI'); });
 })();
 
+// The first experience entry is shown as CEO only.
+document.querySelector('.career-list .career-card .career-title span')?.replaceChildren('CEO');
+
+const firstCareerPoints = document.querySelector('.career-list .career-card .career-points');
+if (firstCareerPoints) {
+  const firstPoint = firstCareerPoints.querySelector('li');
+  const isKorean = document.documentElement.lang.toLowerCase().startsWith('ko');
+  if (firstPoint && isKorean) firstPoint.textContent = '2인 개발팀에서 Unity 기반 3매치 퍼즐 게임의 기획과 개발을 주도';
+  if (!firstCareerPoints.querySelector('.launch-point')) {
+    const launchPoint = document.createElement('li');
+    launchPoint.className = 'launch-point';
+    launchPoint.textContent = isKorean
+      ? '2026년 10월 Google Play 및 App Store 정식 출시 완료'
+      : 'Officially launched on Google Play and the App Store in October 2026.';
+    firstCareerPoints.insertBefore(launchPoint, firstCareerPoints.children[1] || null);
+  }
+}
+
+const contactSection = document.querySelector('.contact-section');
+if (contactSection) {
+  const contactTitle = contactSection.querySelector('h2');
+  const contactCopy = contactSection.querySelector('p');
+  const isKorean = document.documentElement.lang.toLowerCase().startsWith('ko');
+  if (contactTitle) contactTitle.textContent = isKorean
+    ? '플레이어의 다음 행동까지 설계합니다.'
+    : 'I design the player’s next move.';
+  if (contactCopy) {
+    if (isKorean) {
+      contactCopy.innerHTML = '게임의 의도를 즐거운 경험으로 바꾸고, 유저가 느끼는 즐거움의 가치가 분명하게 전달되도록 UX/UI를 설계합니다.<br>플레이어가 오래 기억하고 다시 찾는 경험을 만들어 가고자 합니다.';
+    } else {
+      contactCopy.innerHTML = 'I turn game intent into clear, engaging experiences that guide players naturally through every moment.<br>Let’s create a better player experience together.';
+    }
+  }
+}
+
+const superSeedLogo = document.querySelector('.career-list .career-card .career-logo');
+if (superSeedLogo) {
+  superSeedLogo.replaceChildren(Object.assign(new Image(), {
+    src: '../assets/logos/Logo_SuperSeed.png',
+    alt: 'Super Seed logo'
+  }));
+  superSeedLogo.classList.add('career-logo--image');
+}
+
+const ncsoftLogo = document.querySelectorAll('.career-list .career-card .career-logo')[1];
+if (ncsoftLogo) {
+  ncsoftLogo.replaceChildren(Object.assign(new Image(), {
+    src: '../assets/logos/Logo_NCSOFT.png',
+    alt: 'NCSOFT logo'
+  }));
+  ncsoftLogo.classList.add('career-logo--image');
+}
+
+const npixelLogo = document.querySelectorAll('.career-list .career-card .career-logo')[2];
+if (npixelLogo) {
+  npixelLogo.replaceChildren(Object.assign(new Image(), {
+    src: '../assets/logos/Logo_NPIXEL.png',
+    alt: 'NPIXEL logo'
+  }));
+  npixelLogo.classList.add('career-logo--image');
+}
+
+const kraftonLogo = document.querySelectorAll('.career-list .career-card .career-logo')[3];
+if (kraftonLogo) {
+  kraftonLogo.replaceChildren(Object.assign(new Image(), {
+    src: '../assets/logos/Logo_KRAFTON.png',
+    alt: 'KRAFTON logo'
+  }));
+  kraftonLogo.classList.add('career-logo--image');
+}
+
+const fifthCareerLogo = document.querySelectorAll('.career-list .career-card .career-logo')[4];
+if (fifthCareerLogo) {
+  fifthCareerLogo.replaceChildren(Object.assign(new Image(), {
+    src: '../assets/logos/Logo_Card5.png',
+    alt: 'Career card 5 logo'
+  }));
+  fifthCareerLogo.classList.add('career-logo--image');
+}
+
 // ABOUT footer controls: match the work page motion and top-of-page actions.
 (() => {
   const footer = document.querySelector('footer');

@@ -42,7 +42,7 @@ body{background:#0d0e0f;color:#e1e6ec}
 .about-page .about-hero{padding:45px 0 40px}
 .about-page .about-kicker{font-size:11px}
 .about-page h1{font-size:60px;letter-spacing:4px;margin:17.5px 0 0;white-space:nowrap}
-.about-page h1 .serif{margin-left:18px;font-size:40px;letter-spacing:4px}
+.about-page h1 .serif{margin-left:18px;font-size:32px;letter-spacing:4px}
 .about-page .about-copy{max-width:1100px;padding:35px 0 45px;font-size:clamp(8.8px,1.056vw,14.96px);line-height:1.45;margin:0}
 .about-page .about-copy p{margin:0 0 14px}
 .about-page .about-section h2{font-size:13px;margin-bottom:42px}

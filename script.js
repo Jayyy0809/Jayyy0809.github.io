@@ -4,6 +4,12 @@ const korean = document.documentElement.lang === 'ko';
 const dialog = document.querySelector('#project-dialog');
 let opener;
 const locale = korean ? 'ko' : 'en';
+function normalizeUxText(root = document.body) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node => { node.nodeValue = node.nodeValue.replaceAll('UX/UI', 'UX•UI'); });
+}
 function projectImage(project, media, className) {
   const image = new Image();
   image.className = className;
@@ -24,10 +30,10 @@ document.querySelectorAll('.project[data-project]').forEach(card => {
   const project = projects.find(item => item.id === card.dataset.project);
   if (!project) return;
   const content = korean ? project.ko : project;
-  card.querySelector('h3').textContent = content.title || project.title;
-  card.querySelector('.project-info p').textContent = content.subtitle;
-  card.querySelector('.meta-cat').textContent = content.category;
-  if (content.role || project.role) card.querySelector('.meta-role').textContent = content.role || project.role;
+  card.querySelector('h3').textContent = project.title;
+  card.querySelector('.project-info p').textContent = content.subtitle.replace(/\./g, '');
+  card.querySelector('.meta-cat').textContent = project.category === 'Professional' ? 'professional work' : 'personal projects';
+  card.querySelector('.meta-role').textContent = 'UX/UI';
   if (project.year) card.querySelector('.meta-year').textContent = project.year;
   card.setAttribute('aria-label', korean ? `${content.title || project.title} 살펴보기` : `Explore ${project.title}`);
   if (project.cover) {
@@ -36,6 +42,7 @@ document.querySelectorAll('.project[data-project]').forEach(card => {
     image.addEventListener('load', () => card.querySelector('.art-object').replaceChildren(image));
   }
 });
+normalizeUxText();
 function renderGallery(project) {
   let gallery = dialog.querySelector('.project-gallery');
   if (!gallery) {
@@ -123,6 +130,7 @@ document.querySelectorAll('.project[data-project]').forEach(card => {
     }
     dialog.dataset.project = project.id;
     renderGallery(project);
+    normalizeUxText(dialog);
     dialog.showModal();
     dialog.scrollTop = 0; requestAnimationFrame(window.updateModalThumb);
     document.body.style.overflow = 'hidden';

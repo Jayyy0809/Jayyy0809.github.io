@@ -4,8 +4,8 @@ window.portfolioProjects.push({
   "title": "UE5 UIFX",
   "category": "Personal",
   "role": "UI Designer",
-  "year": "2026",
-  "subtitle": "UI effects built in Unreal Engine 5.",
+  "year": "2023",
+  "subtitle": "UI Effects created with Unreal Engine 5",
   "description": "UI effect (UIFX) studies built in Unreal Engine 5.",
   "theme": "game",
   "mark": "UIFX",
@@ -14,7 +14,7 @@ window.portfolioProjects.push({
     "title": "UE5 UIFX",
     "category": "개인 작업",
     "role": "UI 디자이너",
-    "subtitle": "언리얼 엔진 5로 만든 UI 이펙트.",
+    "subtitle": "Unreal Engine 5로 제작한 UI Effects",
     "description": "언리얼 엔진 5로 제작한 UI 이펙트(UIFX) 작업입니다."
   },
   "cover": {
@@ -26,7 +26,7 @@ window.portfolioProjects.push({
   },
   "gallery": [
     {
-      "embed": "https://www-ccv.adobe.io/v1/player/ccv/TZLF8Pwuazm/embed?api_key=behance1&bgcolor=%23191919",
+      "vimeo": "1252243893",
       "ratio": "1024 / 514",
       "maxWidth": 1024,
       "alt": {

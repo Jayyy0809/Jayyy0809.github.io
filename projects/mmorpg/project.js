@@ -4,8 +4,8 @@ window.portfolioProjects.push({
   "title": "MMORPG",
   "category": "Personal",
   "role": "UI Designer",
-  "year": "2026",
-  "subtitle": "An old-fashioned, realistic UI for a mobile MMORPG.",
+  "year": "2023",
+  "subtitle": "Medieval-inspired MMORPG UI",
   "description": "This is an MMORPG game that can be played on mobile. The UI is designed in an old-fashioned and realistic style.",
   "theme": "game",
   "mark": "MMORPG",
@@ -14,7 +14,7 @@ window.portfolioProjects.push({
     "title": "MMORPG",
     "category": "개인 작업",
     "role": "UI 디자이너",
-    "subtitle": "고전적이고 사실적인 스타일의 모바일 MMORPG UI.",
+    "subtitle": "중세풍 MMORPG UI",
     "description": "모바일에서 플레이하는 MMORPG 게임입니다. UI를 고전적이고 사실적인 스타일로 디자인했습니다."
   },
   "cover": {

@@ -4,7 +4,7 @@ window.portfolioProjects.push({
   "title": "Mobile FPS",
   "category": "Personal",
   "role": "UI Designer",
-  "year": "2026",
+  "year": "2021",
   "subtitle": "Mobile FPS UI designed with reference to 'Call of Duty'.",
   "description": "It was designed with reference to the 'Call of Duty' game. It is an FPS game that can be played on mobile devices.",
   "theme": "game",

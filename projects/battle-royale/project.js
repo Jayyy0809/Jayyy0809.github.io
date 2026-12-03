@@ -4,7 +4,7 @@ window.portfolioProjects.push({
   "title": "Battle Royale",
   "category": "Personal",
   "role": "UI Designer",
-  "year": "2026",
+  "year": "2025",
   "subtitle": "Funky, casual UI for a fast-paced battle royale game.",
   "description": "Designed the UI for a battle royale game with a funky, casual visual style inspired by its fast-paced gameplay. Balanced a distinctive visual identity with clear hierarchy and intuitive usability. Covers the lobby, battle pass, mode select, in-game HUD and result screens, plus a title glitch effect built with the UE5 material system.",
   "theme": "game",

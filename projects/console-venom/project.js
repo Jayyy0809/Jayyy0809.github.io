@@ -4,7 +4,7 @@ window.portfolioProjects.push({
   "title": "Console \"Venom\"",
   "category": "Personal",
   "role": "UI Designer",
-  "year": "2026",
+  "year": "2022",
   "subtitle": "Console action game UI inspired by the movie Venom.",
   "description": "It was designed with reference to the movie Venom. It is an action game that can be played on console devices.",
   "theme": "game",

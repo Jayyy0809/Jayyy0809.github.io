@@ -4,7 +4,7 @@ window.portfolioProjects.push({
   "title": "Mobile Casual RPG",
   "category": "Personal",
   "role": "UI Designer",
-  "year": "2026",
+  "year": "2020",
   "subtitle": "Flat, light casual UI for a mobile RPG.",
   "description": "This is a flat casual RPG that can be played on mobile. The UI is designed in a flat and light casual style.",
   "theme": "game",

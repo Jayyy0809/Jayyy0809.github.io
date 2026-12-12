@@ -43,6 +43,8 @@ a:focus-visible,button:focus-visible { outline-color: var(--focus-color); }
 .modal { background: var(--modal-bg); box-shadow: none; }
 .project-gallery { gap: var(--modal-gap); }
 .project-gallery figure, .project-gallery img, .project-video { display:block; }
+/* 가로 나열 줄은 위의 figure { display:block }보다 우선해야 함 */
+.project-gallery .media-row { display:flex; }
 /* 팝업: 텍스트 없이 이미지만 표시 (제목은 화면 낭독기용으로만 유지) */
 .modal { padding:0; }
 #project-category, #project-subtitle, #project-about, #project-description, .placeholder-note, .project-link { display:none!important; }

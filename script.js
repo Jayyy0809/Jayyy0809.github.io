@@ -4,12 +4,15 @@ const projects = window.portfolioProjects;
 // Add three standalone Battle Royale portfolio cards after the original card.
 const projectGrid = document.querySelector('.grid');
 const battleRoyaleCard = projectGrid?.querySelector('[data-project="battle-royale"]');
+const firstBattleRoyaleCard = battleRoyaleCard;
 if (projectGrid && battleRoyaleCard && !projectGrid.dataset.battleRoyaleCopies) {
   for (let i = 0; i < 3; i += 1) {
     projectGrid.insertBefore(battleRoyaleCard.cloneNode(true), battleRoyaleCard.nextSibling);
   }
   projectGrid.dataset.battleRoyaleCopies = '3';
 }
+const secondBattleRoyaleCard = projectGrid?.querySelectorAll('[data-project="battle-royale"]')[1];
+const thirdBattleRoyaleCard = projectGrid?.querySelectorAll('[data-project="battle-royale"]')[2];
 const korean = document.documentElement.lang === 'ko';
 const dialog = document.querySelector('#project-dialog');
 let opener;
@@ -39,13 +42,38 @@ function projectImage(project, media, className) {
 document.querySelectorAll('.project[data-project]').forEach(card => {
   const project = projects.find(item => item.id === card.dataset.project);
   if (!project) return;
-  const content = korean ? project.ko : project;
+  const content = { ...(korean ? project.ko : project) };
+  if (card === firstBattleRoyaleCard) {
+    content.title = 'SUPER POP! #1';
+    content.subtitle = korean ? 'SUPER SEED의 "SUPER POP!" 프로젝트 #1' : 'SUPER SEED’s "SUPER POP!" Project #1';
+  }
+  if (card === secondBattleRoyaleCard) {
+    content.title = 'SUPER POP! #2';
+    content.subtitle = korean ? 'SUPER SEED의 "SUPER POP!" 프로젝트 #2' : 'SUPER SEED’s "SUPER POP!" Project #2';
+  }
+  if (card === thirdBattleRoyaleCard) {
+    content.title = 'SUPER POP! #3';
+    content.subtitle = korean ? 'SUPER SEED의 "SUPER POP!" 프로젝트 #3' : 'SUPER SEED’s "SUPER POP!" Project #3';
+  }
   card.querySelector('h3').textContent = project.title;
   card.querySelector('.project-info p').textContent = content.subtitle.replace(/\./g, '');
   card.querySelector('.meta-cat').textContent = project.category === 'Professional' ? 'professional work' : 'personal projects';
-  card.querySelector('.meta-role').textContent = 'UX/UI';
+  card.querySelector('.meta-role').textContent = card === firstBattleRoyaleCard || card === secondBattleRoyaleCard ? 'CEO' : 'UX/UI';
   if (project.year) card.querySelector('.meta-year').textContent = project.year;
-  card.setAttribute('aria-label', korean ? `${content.title || project.title} 살펴보기` : `Explore ${project.title}`);
+  card.querySelector('h3').textContent = content.title || project.title;
+  if (card === firstBattleRoyaleCard) {
+    card.querySelector('.meta-year').textContent = '2026';
+    card.querySelector('.meta-cat').textContent = 'professional work';
+  }
+  if (card === secondBattleRoyaleCard) {
+    card.querySelector('.meta-year').textContent = '2026';
+    card.querySelector('.meta-cat').textContent = 'professional work';
+  }
+  if (card === thirdBattleRoyaleCard) {
+    card.querySelector('.meta-year').textContent = '2026';
+    card.querySelector('.meta-cat').textContent = 'professional work';
+  }
+  card.setAttribute('aria-label', korean ? `${content.title || project.title} 살펴보기` : `Explore ${content.title || project.title}`);
   if (project.cover) {
     const image = projectImage(project, project.cover, 'project-cover');
     if (project.cover.position) image.style.objectPosition = project.cover.position; // 카드 썸네일에서 보일 영역
@@ -53,6 +81,22 @@ document.querySelectorAll('.project[data-project]').forEach(card => {
   }
 });
 normalizeUxText();
+
+// Use the Super Pop cover only for the first Battle Royale card.
+if (firstBattleRoyaleCard) {
+  const superPopCover = new Image();
+  superPopCover.className = 'project-cover';
+  superPopCover.alt = korean ? 'SUPER POP 프로젝트 커버' : 'SUPER POP project cover';
+  superPopCover.src = new URL('../projects/battle-royale/images/cover-superpop.png', location.href).href;
+  superPopCover.addEventListener('load', () => firstBattleRoyaleCard.querySelector('.art-object')?.replaceChildren(superPopCover));
+}
+if (secondBattleRoyaleCard) {
+  const superPopCover02 = new Image();
+  superPopCover02.className = 'project-cover';
+  superPopCover02.alt = korean ? 'SUPER POP 프로젝트 2 커버' : 'SUPER POP project 2 cover';
+  superPopCover02.src = new URL('../projects/battle-royale/images/cover-superpop-02.png', location.href).href;
+  superPopCover02.addEventListener('load', () => secondBattleRoyaleCard.querySelector('.art-object')?.replaceChildren(superPopCover02));
+}
 function renderGallery(project) {
   let gallery = dialog.querySelector('.project-gallery');
   if (!gallery) {
@@ -71,7 +115,32 @@ function renderGallery(project) {
     link.textContent = korean ? 'Behance에서 보기 ↗' : 'View on Behance ↗';
     gallery.after(link);
   }
-  for (const media of project.gallery || []) gallery.append(renderMedia(project, media));
+  const galleryItems = opener === firstBattleRoyaleCard && project.id === 'battle-royale'
+    ? [{
+      src: 'images/superpop-portfolio-set-001.png',
+      alt: { ko: 'SUPER POP 포트폴리오 상세 이미지', en: 'SUPER POP portfolio detail image' }
+    }]
+    : opener === secondBattleRoyaleCard && project.id === 'battle-royale'
+      ? [
+        {
+          src: 'images/superpop-portfolio-set-012.png',
+          alt: { ko: 'SUPER POP 프로젝트 2 상세 이미지', en: 'SUPER POP project 2 detail image' }
+        },
+        {
+          src: 'images/gameplay_success.gif',
+          alt: { ko: '게임플레이 성공 GIF', en: 'Gameplay success GIF' }
+        },
+        {
+          src: 'images/gameplay.gif',
+          alt: { ko: '게임플레이 GIF', en: 'Gameplay GIF' }
+        },
+        {
+          src: 'images/gameplay_fail.gif',
+          alt: { ko: '게임플레이 실패 GIF', en: 'Gameplay failure GIF' }
+        }
+      ]
+    : (project.gallery || []);
+  for (const media of galleryItems) gallery.append(renderMedia(project, media));
 }
 // 팝업 갤러리 항목 하나: 이미지 / Vimeo / 기타 영상(embed) / 가로 나열(row)
 function renderMedia(project, media) {
@@ -118,8 +187,27 @@ function renderMedia(project, media) {
 document.querySelectorAll('.project[data-project]').forEach(card => {
   card.addEventListener('click', () => {
     const project = projects.find(item => item.id === card.dataset.project);
-    const content = korean ? project.ko : project;
+    const content = { ...(korean ? project.ko : project) };
     opener = card;
+    const isSuperPop = card === firstBattleRoyaleCard && project.id === 'battle-royale';
+    if (isSuperPop) {
+      content.title = 'SUPER POP! #1';
+      content.category = 'professional work';
+      content.subtitle = korean ? 'SUPER SEED의 "SUPER POP!" 프로젝트 #1' : 'SUPER SEED’s "SUPER POP!" Project #1';
+      content.description = content.subtitle;
+    }
+    if (card === secondBattleRoyaleCard && project.id === 'battle-royale') {
+      content.title = 'SUPER POP! #2';
+      content.category = 'professional work';
+      content.subtitle = korean ? 'SUPER SEED의 "SUPER POP!" 프로젝트 #2' : 'SUPER SEED’s "SUPER POP!" Project #2';
+      content.description = content.subtitle;
+    }
+    if (card === thirdBattleRoyaleCard && project.id === 'battle-royale') {
+      content.title = 'SUPER POP! #3';
+      content.category = 'professional work';
+      content.subtitle = korean ? 'SUPER SEED의 "SUPER POP!" 프로젝트 #3' : 'SUPER SEED’s "SUPER POP!" Project #3';
+      content.description = content.subtitle;
+    }
     const prefix = project.demo ? (korean ? '예시 콘셉트 / ' : 'CONCEPT STUDY / ') : '';
     document.querySelector('#project-category').textContent = `${prefix}${content.category}${project.demo ? '' : ` / ${project.year}`}`;
     dialog.querySelector('.placeholder-note').hidden = !project.demo;

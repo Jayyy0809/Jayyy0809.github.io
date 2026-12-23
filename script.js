@@ -97,6 +97,13 @@ if (secondBattleRoyaleCard) {
   superPopCover02.src = new URL('../projects/battle-royale/images/cover-superpop-02.png', location.href).href;
   superPopCover02.addEventListener('load', () => secondBattleRoyaleCard.querySelector('.art-object')?.replaceChildren(superPopCover02));
 }
+if (thirdBattleRoyaleCard) {
+  const superPopCover03 = new Image();
+  superPopCover03.className = 'project-cover';
+  superPopCover03.alt = korean ? 'SUPER POP 프로젝트 3 커버' : 'SUPER POP project 3 cover';
+  superPopCover03.src = new URL('../projects/battle-royale/images/cover-superpop-03.png', location.href).href;
+  superPopCover03.addEventListener('load', () => thirdBattleRoyaleCard.querySelector('.art-object')?.replaceChildren(superPopCover03));
+}
 function renderGallery(project) {
   let gallery = dialog.querySelector('.project-gallery');
   if (!gallery) {
@@ -127,16 +134,75 @@ function renderGallery(project) {
           alt: { ko: 'SUPER POP 프로젝트 2 상세 이미지', en: 'SUPER POP project 2 detail image' }
         },
         {
-          src: 'images/gameplay_success.gif',
-          alt: { ko: '게임플레이 성공 GIF', en: 'Gameplay success GIF' }
+          row: [
+            {
+              src: 'images/gameplay.gif',
+              alt: { ko: '게임플레이 GIF', en: 'Gameplay GIF' }
+            },
+            {
+              src: 'images/gameplay_success.gif',
+              alt: { ko: '게임플레이 성공 GIF', en: 'Gameplay success GIF' }
+            },
+            {
+              src: 'images/gameplay_fail.gif',
+              alt: { ko: '게임플레이 실패 GIF', en: 'Gameplay failure GIF' }
+            }
+          ]
         },
         {
-          src: 'images/gameplay.gif',
-          alt: { ko: '게임플레이 GIF', en: 'Gameplay GIF' }
+          src: 'images/superpop-portfolio-set-022.png',
+          alt: { ko: 'SUPER POP 프로젝트 2 추가 상세 이미지', en: 'Additional SUPER POP project 2 detail image' }
+        }
+      ]
+    : opener === thirdBattleRoyaleCard && project.id === 'battle-royale'
+      ? [
+        {
+          src: 'images/superpop-portfolio-set-013.png',
+          alt: { ko: 'SUPER POP 프로젝트 3 상세 이미지', en: 'SUPER POP project 3 detail image' }
         },
         {
-          src: 'images/gameplay_fail.gif',
-          alt: { ko: '게임플레이 실패 GIF', en: 'Gameplay failure GIF' }
+          row: [
+            {
+              src: 'images/luckyspin.gif',
+              alt: { ko: '럭키 스핀 GIF', en: 'Lucky spin GIF' }
+            },
+            {
+              src: 'images/mission.gif',
+              alt: { ko: '미션 GIF', en: 'Mission GIF' }
+            },
+            {
+              src: 'images/stagepass.gif',
+              alt: { ko: '스테이지 패스 GIF', en: 'Stage pass GIF' }
+            },
+            {
+              src: 'images/challenge.gif',
+              alt: { ko: '챌린지 GIF', en: 'Challenge GIF' }
+            }
+          ]
+        },
+        {
+          src: 'images/superpop-portfolio-set-023.png',
+          alt: { ko: 'SUPER POP 프로젝트 3 추가 상세 이미지', en: 'Additional SUPER POP project 3 detail image' }
+        },
+        {
+          row: [
+            {
+              src: 'images/loading.gif',
+              alt: { ko: '로딩 GIF', en: 'Loading GIF' }
+            },
+            {
+              src: 'images/mail.gif',
+              alt: { ko: '메일 GIF', en: 'Mail GIF' }
+            },
+            {
+              src: 'images/setting.gif',
+              alt: { ko: '설정 GIF', en: 'Setting GIF' }
+            }
+          ]
+        },
+        {
+          src: 'images/superpop-portfolio-set-033.png',
+          alt: { ko: 'SUPER POP 프로젝트 3 마무리 이미지', en: 'SUPER POP project 3 closing image' }
         }
       ]
     : (project.gallery || []);

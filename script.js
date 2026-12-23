@@ -1,5 +1,15 @@
 // Plain scripts also run when index.html is opened directly (file://).
 const projects = window.portfolioProjects;
+
+// Add three standalone Battle Royale portfolio cards after the original card.
+const projectGrid = document.querySelector('.grid');
+const battleRoyaleCard = projectGrid?.querySelector('[data-project="battle-royale"]');
+if (projectGrid && battleRoyaleCard && !projectGrid.dataset.battleRoyaleCopies) {
+  for (let i = 0; i < 3; i += 1) {
+    projectGrid.insertBefore(battleRoyaleCard.cloneNode(true), battleRoyaleCard.nextSibling);
+  }
+  projectGrid.dataset.battleRoyaleCopies = '3';
+}
 const korean = document.documentElement.lang === 'ko';
 const dialog = document.querySelector('#project-dialog');
 let opener;

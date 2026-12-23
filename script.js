@@ -175,7 +175,13 @@ document.querySelectorAll('.project[data-project]').forEach(card => {
   window.updateModalThumb = update;
 }
 document.querySelector('#close-dialog').addEventListener('click', () => dialog.close());
-// 바깥 영역 클릭으로는 닫지 않음. 닫기(✕) 버튼과 Esc 키로만 닫힘
+// 이미지·영상 바깥의 빈 영역을 눌러도 닫힘. 팝업 배경이 투명해 좁은 이미지 양옆도 바깥으로 취급
+{
+  const isOutside = target => target === dialog || target.matches('.project-gallery, .project-gallery figure');
+  let pressedOutside = false; // 안에서 누르고 밖에서 뗀 경우에는 닫지 않음
+  dialog.addEventListener('pointerdown', event => { pressedOutside = isOutside(event.target); });
+  dialog.addEventListener('click', event => { if (pressedOutside && isOutside(event.target)) dialog.close(); });
+}
 dialog.addEventListener('close', () => {
   document.body.style.overflow = '';
   dialog.querySelector('.project-gallery')?.replaceChildren(); // 창을 닫으면 재생 중인 영상도 정지

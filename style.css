@@ -65,3 +65,7 @@ footer>button#motion-toggle,footer>a:last-child{font-size:16px}
 .language-switch>span{color:#65788b}.language-switch a{color:#8fa1b3}.language-switch a[aria-current]{color:#e1e6ec}
 .orbit,.form,.field,.parallel,.game{background:#202c38;color:#dce3ea}
 .orbit i{border-color:#64788d}.form{background:#29333e;color:#d4dce4}.form i{border-color:#8799aa}.field{background:#3b4a59;color:#e0e6eb}.field i{background:#718397}.field i:nth-child(2){background:#91a0ae}.field i:nth-child(3){background:#526273}.parallel{background:#344453;color:#e0e6eb}.parallel i{background:linear-gradient(120deg,#b8c3cd,#506579)}
+/* 텍스트 선택·이미지 드래그·길게 눌러 저장 차단 (우클릭·복사는 protect.js) */
+html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img{-webkit-user-drag:none}
+input,textarea{-webkit-user-select:text;user-select:text}

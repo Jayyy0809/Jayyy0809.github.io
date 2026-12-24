@@ -18,7 +18,7 @@ window.portfolioProjects.push({
     "description": "스킬, 버프, 상태 효과에 쓰는 게임 아이콘을 일관된 판타지 스타일로 그린 세트입니다."
   },
   "cover": {
-    "src": "images/cover.webp",
+    "src": "images/cover-icon-001-v3.png",
     "alt": {
       "ko": "아이콘 세트 표지",
       "en": "Icon Set cover"

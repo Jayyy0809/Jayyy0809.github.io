@@ -13,6 +13,8 @@ if (projectGrid && battleRoyaleCard && !projectGrid.dataset.battleRoyaleCopies) 
 }
 const secondBattleRoyaleCard = projectGrid?.querySelectorAll('[data-project="battle-royale"]')[1];
 const thirdBattleRoyaleCard = projectGrid?.querySelectorAll('[data-project="battle-royale"]')[2];
+const eighthCard = projectGrid?.querySelectorAll('.project')[7];
+if (eighthCard) eighthCard.dataset.project = 'icon-set';
 const korean = document.documentElement.lang === 'ko';
 const dialog = document.querySelector('#project-dialog');
 let opener;
@@ -58,7 +60,7 @@ document.querySelectorAll('.project[data-project]').forEach(card => {
   card.querySelector('h3').textContent = project.title;
   card.querySelector('.project-info p').textContent = content.subtitle.replace(/\./g, '');
   card.querySelector('.meta-cat').textContent = project.category === 'Professional' ? 'professional work' : 'personal projects';
-  card.querySelector('.meta-role').textContent = card === firstBattleRoyaleCard || card === secondBattleRoyaleCard ? 'CEO' : 'UX/UI';
+  card.querySelector('.meta-role').textContent = card === firstBattleRoyaleCard || card === secondBattleRoyaleCard || card === thirdBattleRoyaleCard ? 'CEO' : 'UX/UI';
   if (project.year) card.querySelector('.meta-year').textContent = project.year;
   card.querySelector('h3').textContent = content.title || project.title;
   if (card === firstBattleRoyaleCard) {
@@ -103,6 +105,15 @@ if (thirdBattleRoyaleCard) {
   superPopCover03.alt = korean ? 'SUPER POP 프로젝트 3 커버' : 'SUPER POP project 3 cover';
   superPopCover03.src = new URL('../projects/battle-royale/images/cover-superpop-03.png', location.href).href;
   superPopCover03.addEventListener('load', () => thirdBattleRoyaleCard.querySelector('.art-object')?.replaceChildren(superPopCover03));
+}
+const iconSetCard = eighthCard;
+if (iconSetCard) {
+  const iconSetCover = new Image();
+  iconSetCover.className = 'project-cover';
+  iconSetCover.alt = korean ? 'Skills & Status Icon Set 커버' : 'Skills & Status Icon Set cover';
+  iconSetCover.src = new URL('../projects/icon-set/images/cover-icon-001-v3.png', location.href).href;
+  iconSetCard.querySelector('h3').textContent = 'Skills & Status Icon Set';
+  iconSetCard.querySelector('.art-object')?.replaceChildren(iconSetCover);
 }
 function renderGallery(project) {
   let gallery = dialog.querySelector('.project-gallery');
@@ -205,6 +216,11 @@ function renderGallery(project) {
           alt: { ko: 'SUPER POP 프로젝트 3 마무리 이미지', en: 'SUPER POP project 3 closing image' }
         }
       ]
+    : opener === eighthCard && project.id === 'icon-set'
+      ? [{
+        src: 'images/icon-buff.png',
+        alt: { ko: 'Skills & Status Icon Set 상세 이미지', en: 'Skills & Status Icon Set detail image' }
+      }]
     : (project.gallery || []);
   for (const media of galleryItems) gallery.append(renderMedia(project, media));
 }
